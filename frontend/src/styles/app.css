@@ -1,0 +1,94 @@
+/* ===== إضافات فوق تصميم AdScope Wall الأصلي (design.css) ===== */
+
+.splash{min-height:100vh;display:grid;place-items:center;color:var(--muted);font-size:28px}
+.btnlink{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);padding:10px 18px;border-radius:10px;font-weight:500;border:1px solid var(--line);background:#fff}
+a.go{display:inline-flex;align-items:center;text-decoration:none;color:#fff}
+
+/* --- الصفحة التعريفية + التجربة المجانية --- */
+.hero{max-width:860px;margin:0 auto;padding:56px 18px 30px;text-align:center;position:relative}
+.hero::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:var(--line)}
+.herotag{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--accent-d);border:1px solid #ffd2c5;font-weight:600;font-size:12.5px;letter-spacing:.2px;padding:5px 13px;border-radius:8px;margin-bottom:18px}
+.herotag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.hero h1{font-size:clamp(24px,4vw,34px);line-height:1.5;margin:0 0 12px;font-weight:800;letter-spacing:-.4px}
+.hero h1 b{color:var(--accent)}
+.hero>p{color:var(--muted);font-size:15.5px;font-weight:400;line-height:1.9;margin:0 auto 28px;max-width:600px}
+.trialbox{display:flex;gap:10px;align-items:stretch;text-align:right;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;box-shadow:0 1px 2px rgba(32,32,30,.05)}
+.trialbox .kwbox{flex:1;min-width:0;order:0}
+.trialnote{margin-top:12px;color:var(--muted);font-size:13.5px;font-weight:400}
+.trialerr{margin:12px auto 0;max-width:560px;background:#f6dcda;color:#a02c25;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+.trialmain{max-width:1400px;margin:0 auto;padding:10px 18px 140px}
+
+.wallcta{background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:34px 20px;margin-top:6px}
+.wallcta .emo{font-size:34px}
+.wallcta h3{margin:8px 0 6px;font-size:20px;font-weight:700}
+.wallcta p{margin:0 0 18px;color:var(--muted);font-size:15px;font-weight:400}
+.ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff6f2;border:1px solid #ffb39f;border-radius:13px;padding:14px 18px;margin-bottom:16px}
+.banner b{display:block;font-size:15px;font-weight:700}
+.banner span{color:var(--muted);font-size:13.5px;font-weight:400}
+
+.features{max-width:1000px;margin:10px auto 0;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px}
+.feat .emo{font-size:26px}
+.feat h3{margin:8px 0 6px;font-size:16px;font-weight:700}
+.feat p{margin:0;color:var(--muted);font-size:14px;font-weight:400;line-height:1.8}
+.foot{max-width:760px;margin:30px auto 0;padding:0 18px 150px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9}
+
+/* --- الدخول والتسجيل --- */
+.authpage{min-height:100vh;display:grid;place-items:center;padding:20px}
+.authcard{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(32,32,30,.05)}
+.authlogo{margin-bottom:14px}
+.authcard h1{margin:0 0 4px;font-size:22px;font-weight:700}
+.authsub{margin:0 0 18px;color:var(--muted);font-size:14px;font-weight:400;line-height:1.8}
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}
+.field input.bad{border-color:var(--bad)}
+.field input:focus{outline:none;border-color:var(--accent)}
+.field em{display:block;color:var(--bad);font-style:normal;font-size:13px;margin-top:5px}
+.formerr{background:#f6dcda;color:#a02c25;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-weight:600;font-size:14px}
+.go.wide{width:100%;margin-top:10px;justify-content:center}
+.authfoot{margin-top:18px;text-align:center;font-size:14px;color:var(--muted)}
+.authfoot a{color:var(--accent-d);font-weight:800;text-decoration:none}
+
+/* --- مساحة العمل --- */
+.usermenu{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.apperr{margin:12px 18px 0;background:#f6dcda;color:#a02c25;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+aside .tog{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px;cursor:pointer}
+.hist{display:flex;flex-direction:column;gap:6px}
+.hist button{text-align:right;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:600;cursor:pointer}
+.hist button.on{border-color:var(--accent);background:#fff6f2;box-shadow:inset 2px 0 0 var(--accent)}
+.hist b{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist small{color:var(--muted);font-size:12px}
+.advtag button{background:transparent;border:0;cursor:pointer;color:inherit;font-weight:800}
+
+/* --- تيك توك (من نموذج باحث الفيديوهات) --- */
+.tt-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.tt-card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
+.tt-thumb{position:relative;aspect-ratio:9/16;background:#0b0d10 center/cover no-repeat;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;width:100%;padding:0}
+.tt-play{width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+.tt-noimg{color:#9aa3af;font-size:13px;padding:12px;text-align:center}
+.tt-badge{position:absolute;top:8px;inset-inline-start:8px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 8px;border-radius:6px}
+.tt-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tt-author{font-weight:700;font-size:14px;direction:ltr;text-align:right}
+.tt-caption{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.9em}
+.tt-stats{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.tt-actions{display:flex;gap:8px;margin-top:auto}
+.tt-actions button,.tt-actions a{flex:1;text-align:center;text-decoration:none;font-size:13px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:500;cursor:pointer;font-family:inherit}
+.tt-modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.tt-modal.open{display:flex}
+.tt-modal-box{background:#fff;border-radius:14px;max-height:94vh;overflow:auto;padding:12px;width:min(100%,360px)}
+.tt-modal-close{position:sticky;top:0;float:left;z-index:2;padding:4px 10px;margin-bottom:6px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.tt-modal-body{clear:both;min-height:200px}
+.tt-modal-body blockquote{margin:0 auto!important}
+
+@media(max-width:900px){
+  .features{grid-template-columns:1fr}
+  .trialbox{flex-direction:column}
+  .trialbox .go{justify-content:center}
+  .hero{padding-top:30px}
+}
+a.logo{color:var(--ink)}
+.demobar{background:#fff3cd;border:1px solid #f0c24b;color:#6b4e00;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-weight:600;font-size:14px;line-height:1.8}
+.demobar code{background:rgba(0,0,0,.07);padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
