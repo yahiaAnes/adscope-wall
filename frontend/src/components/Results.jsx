@@ -73,13 +73,13 @@ export default function Results({ ads, videos, search, busy, trial, onClearKeywo
       : <div className="empty"><b>{hasAny ? 'لا توجد إعلانات' : 'ابدأ باستخراج الإعلانات'}</b>{hasAny ? 'لا توجد إعلانات لهذه الكلمات.' : 'أضف كلمات مفتاحية في الأعلى واضغط Enter، ثم «استخرج».'}</div>;
   } else if (!shownAds.length) {
     body = <div className="empty"><b>لا نتائج</b>غيّر الفلاتر أو البحث.</div>;
- } //else if (view === 'table') {
-  //   body = <AdsTable ads={shownAds} onOpen={setSelected} />;
-  // } else if (view === 'advs') {
-  //   body = <Advertisers ads={shownAds} onPick={(key, name) => { setAdv({ key, name }); setView('wall'); }} />;
-  // } else {
-  //   body = <Wall ads={shownAds} onOpen={setSelected} />;
-  // }
+ } else if (view === 'table') {
+    body = <AdsTable ads={shownAds} onOpen={setSelected} />;
+  } else if (view === 'advs') {
+    body = <Advertisers ads={shownAds} onPick={(key, name) => { setAdv({ key, name }); setView('wall'); }} />;
+  } else {
+    body = <Wall ads={shownAds} onOpen={setSelected} />;
+  }
 
   return (
     <>
