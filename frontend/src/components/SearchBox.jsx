@@ -120,7 +120,7 @@ export default function SearchBox({
       onImageId?.(data.image_id);
 
       flash(
-        (fresh.length ? `أُضيفت ${fresh.length} كلمة من الصورة. راجعها ثم اضغط «استخرج».` : 'لا توجد كلمات جديدة لإضافتها.') + ` (${data.model})`,
+        (fresh.length ? `أُضيفت ${fresh.length} كلمة من الصورة. راجعها ثم اضغط «استخرج».` : 'لا توجد كلمات جديدة لإضافتها.') ,
         false,
       );
       hideTimer.current = setTimeout(() => setChip(null), 9000);
