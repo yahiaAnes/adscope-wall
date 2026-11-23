@@ -8,6 +8,7 @@ use App\Services\Sources\FakeTikTokSource;
 use App\Services\Sources\MetaAdLibrarySource;
 use App\Services\Sources\TikTokSource;
 use App\Services\Sources\TikTokSourceInterface;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -26,5 +27,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Only when a reverse proxy (Cloudflare, another Nginx) sits in front of this app.
+        // Direct Nginx -> PHP-FPM needs nothing: leave TRUSTED_PROXIES empty.
+        // Never use "*" if the origin is reachable directly: X-Forwarded-For could then be spoofed
+        // to get unlimited free trials.
+        if ($proxies = config('adscope.trusted_proxies')) {
+            TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        }
     }
 }

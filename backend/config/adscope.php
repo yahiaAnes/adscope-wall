@@ -6,11 +6,14 @@ return [
     // apify = جلب حقيقي عبر Apify
     'source' => env('ADSCOPE_SOURCE', 'fake'),
 
+    // فارغ = بدون وسيط (Nginx مباشرة). "1.2.3.4,5.6.7.8" أو "*" فقط خلف وسيط موثوق.
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     'apify' => [
         'token' => env('APIFY_TOKEN'),
         'base_url' => 'https://api.apify.com/v2',
         'meta_actor' => env('APIFY_META_ACTOR', 'igolaizola~facebook-ad-library-scraper'),
-        'tiktok_actor' => env('APIFY_TIKTOK_ACTOR', 'sentry~tiktok-search-api'),
+        'tiktok_actor' => env('APIFY_TIKTOK_ACTOR', 'deepmine~tiktok-search-api'),
         // JSON اختياري يحتوي الرموز "$QUERY" و"$MAX"، مثال: {"searchQuery":"$QUERY","maxResults":"$MAX"}
         'tiktok_input_template' => env('APIFY_TIKTOK_INPUT_TEMPLATE'),
         'poll_seconds' => 2,

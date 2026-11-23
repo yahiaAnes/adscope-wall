@@ -20,11 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'trial.guard' => \App\Http\Middleware\EnforceGuestTrial::class,
         ]);
 
-        // Behind Nginx / Cloudflare set TRUSTED_PROXIES=* so $request->ip() is the visitor's real IP.
-        // Without it every visitor shares one IP and the one-trial-per-IP check blocks everybody.
-        if ($trusted = env('TRUSTED_PROXIES')) {
-            $middleware->trustProxies(at: $trusted === '*' ? '*' : array_map('trim', explode(',', $trusted)));
-        }
+        // Trusted proxies are configured in AppServiceProvider::boot (config('adscope.trusted_proxies')):
+        // this callback runs before .env is loaded, so env() would always be empty here.
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
