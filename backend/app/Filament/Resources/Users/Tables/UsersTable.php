@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Filament\Resources\Users\Tables;
+
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
+use Filament\Support\Icons\Heroicon;
+
+class UsersTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('name')
+                    ->label('User')
+                    ->searchable()
+                    ->sortable()
+                    ->description(fn ($record): string => $record->email)
+                    ->weight('medium')
+                    ->icon(Heroicon::OutlinedUserCircle)
+                    ->iconColor('primary'),
+
+                TextColumn::make('email')
+                    ->label('Email')
+                    ->searchable()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                TextColumn::make('locale')
+                    ->label('Locale')
+                    ->badge()
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        'ar' => 'Arabic',
+                        'fr' => 'French',
+                        'en' => 'English',
+                        default => $state ?? '—',
+                    })
+                    ->color(fn (?string $state): string => match ($state) {
+                        'ar' => 'success',
+                        'fr' => 'info',
+                        'en' => 'warning',
+                        default => 'gray',
+                    })
+                    ->sortable(),
+
+                TextColumn::make('email_verified_at')
+                    ->label('Verified')
+                    ->badge()
+                    ->formatStateUsing(fn ($state): string => filled($state) ? 'Verified' : 'Pending')
+                    ->color(fn ($state): string => filled($state) ? 'success' : 'gray')
+                    ->icon(fn ($state): Heroicon => filled($state) ? Heroicon::OutlinedCheckCircle : Heroicon::OutlinedClock)
+                    ->sortable(),
+
+                TextColumn::make('searches_count')
+                    ->label('Searches')
+                    ->counts('searches')
+                    ->badge()
+                    ->color('info')
+                    ->alignCenter()
+                    ->sortable(),
+
+                TextColumn::make('last_login_at')
+                    ->label('Last login')
+                    ->dateTime('M j, Y H:i')
+                    ->placeholder('Never')
+                    ->since()
+                    ->sortable(),
+
+                TextColumn::make('created_at')
+                    ->label('Joined')
+                    ->dateTime('M j, Y')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->defaultSort('created_at', 'desc')
+            ->filters([
+                SelectFilter::make('locale')
+                    ->options([
+                        'ar' => 'Arabic',
+                        'fr' => 'French',
+                        'en' => 'English',
+                    ]),
+                TernaryFilter::make('email_verified_at')
+                    ->label('Email verified')
+                    ->placeholder('All users')
+                    ->trueLabel('Verified only')
+                    ->falseLabel('Unverified only')
+                    ->queries(
+                        true: fn ($query) => $query->whereNotNull('email_verified_at'),
+                        false: fn ($query) => $query->whereNull('email_verified_at'),
+                        blank: fn ($query) => $query,
+                    ),
+            ])
+            ->recordActions([
+                ViewAction::make(),
+                EditAction::make(),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+}
