@@ -6,6 +6,8 @@ return [
     // apify = جلب حقيقي عبر Apify
     'source' => env('ADSCOPE_SOURCE', 'fake'),
 
+    'admin_email' => env('ADMIN_EMAIL', 'hanane@gmail.com'),
+
     // فارغ = بدون وسيط (Nginx مباشرة). "1.2.3.4,5.6.7.8" أو "*" فقط خلف وسيط موثوق.
     'trusted_proxies' => env('TRUSTED_PROXIES'),
 

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GuestTrial extends Model
 {
@@ -14,6 +15,16 @@ class GuestTrial extends Model
     protected function casts(): array
     {
         return ['used_at' => 'datetime', 'released_at' => 'datetime'];
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'converted_user_id');
+    }
+
+    public function search(): BelongsTo
+    {
+        return $this->belongsTo(Search::class);
     }
 
     /** الرمز الخام يُولَّد مرة واحدة ويُرسل في الكوكي؛ لا يُخزَّن إلا hash له. */

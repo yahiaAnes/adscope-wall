@@ -39,6 +39,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return true;
+        return $this->email !== null
+            && mb_strtolower($this->email) === mb_strtolower((string) config('adscope.admin_email'));
     }
 }

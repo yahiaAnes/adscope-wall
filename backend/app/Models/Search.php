@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
@@ -27,6 +28,21 @@ class Search extends Model
     public function steps(): HasMany
     {
         return $this->hasMany(SearchStep::class);
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(SearchImage::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function guestTrial(): BelongsTo
+    {
+        return $this->belongsTo(GuestTrial::class);
     }
 
     public function isCancelled(): bool
