@@ -1,11 +1,11 @@
 const STATUS = [['all', 'الكل'], ['active', 'نشط'], ['inactive', 'متوقف']];
 
 export const DEFAULT_FILTERS = {
-  status: 'all',
+  status: 'active',
   media_type: 'all',
   sort_by: 'mostRecent',
-  max_items: 30,
-  max_videos: 12,
+  max_items: 10,
+  max_videos: 6,
   min_date: '',
   max_date: '',
   ads: true,
