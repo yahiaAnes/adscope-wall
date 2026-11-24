@@ -9,6 +9,7 @@ import Results from '../components/Results';
 import SearchBox from '../components/SearchBox';
 import { SignupBanner, SignupWall } from '../components/SignupWall';
 import { useSearchSession } from '../hooks/useSearchSession';
+import { ghostButton, goButton } from '../lib/ui';
 
 const FEATURES = [
   ['🔎', 'ابحث بالكلمات أو بصورة المنتج', 'اكتب عدة كلمات بالعربية أو الفرنسية أو الإنجليزية دفعة واحدة، أو ارفع صورة المنتج لنستخرج لك الكلمات.'],
@@ -65,21 +66,21 @@ export default function Landing() {
   return (
     <>
       <TopLine search={search} />
-      <header className="top">
+      <header className="sticky top-0 z-50 flex items-center gap-3.5 border-b border-line bg-[rgba(245,242,234,0.92)] px-5 py-3 backdrop-blur-[10px]">
         <Logo />
-        <span style={{ flex: 1 }} />
-        <Link className="ghost btnlink" to="/login">تسجيل الدخول</Link>
-        <Link className="go" to="/register">إنشاء حساب</Link>
+        <span className="flex-1" />
+        <Link className={ghostButton + ' inline-flex items-center no-underline'} to="/login">تسجيل الدخول</Link>
+        <Link className={goButton} to="/register">إنشاء حساب</Link>
       </header>
 
-      <section className="hero">
-        <span className="herotag">استعلام مباشر من مكتبة إعلانات ميتا · تيك توك</span>
-        <h1>اعرف ما يعلن عنه المنافسون في الجزائر <b>قبل أن تصرف دينارًا</b> على الإعلانات</h1>
-        <p>ابحث بكلمات مفتاحية أو بصورة المنتج، وشاهد إعلانات ميتا وفيديوهات تيك توك المرتبطة به في مكان واحد.</p>
+      <section className="relative mx-auto max-w-[860px] px-[18px] pb-[30px] pt-14 text-center before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line before:content-[''] max-[900px]:pt-[30px]">
+        <span className="mb-[18px] inline-flex items-center gap-1.5 rounded-lg border border-[#ffd2c5] bg-white px-[13px] py-[5px] text-[12.5px] font-semibold tracking-[0.2px] text-accentDark before:h-[7px] before:w-[7px] before:flex-none before:rounded-full before:bg-accent before:content-['']">استعلام مباشر من مكتبة إعلانات ميتا · تيك توك</span>
+        <h1 className="mb-3 mt-0 text-[clamp(24px,4vw,34px)] font-extrabold leading-[1.5] tracking-[-0.4px]">اعرف ما يعلن عنه المنافسون في الجزائر <b className="text-accent">قبل أن تصرف دينارًا</b> على الإعلانات</h1>
+        <p className="mx-auto mb-7 mt-0 max-w-[600px] text-[15.5px] font-normal leading-[1.9] text-muted">ابحث بكلمات مفتاحية أو بصورة المنتج، وشاهد إعلانات ميتا وفيديوهات تيك توك المرتبطة به في مكان واحد.</p>
 
         {!showWall && (
           <>
-            <div className="trialbox" id="trialbox">
+            <div className="flex items-stretch gap-2.5 rounded-[13px] border border-line bg-white p-2.5 text-right shadow-[0_1px_2px_rgba(32,32,30,0.05)] max-[900px]:flex-col" id="trialbox">
               <SearchBox
                 mode="trial"
                 kws={kws}
@@ -92,33 +93,33 @@ export default function Landing() {
                 goLabel={locked ? '🔒 سجّل للمتابعة' : '🔍 جرّب الآن'}
               />
             </div>
-            <div className="trialnote">
+            <div className="mt-3 text-[13.5px] font-normal text-muted">
               {locked
                 ? 'الاستعمال مجاني، لكن يجب تسجيل الدخول لمتابعة التصفح.'
                 : `تجربة واحدة مجانية: حتى ${lim.max_keywords} كلمات، ${lim.ads_per_keyword} إعلانات و${lim.videos_per_keyword} فيديوهات لكل كلمة.`}
             </div>
-            {error && <div className="trialerr">{error}</div>}
+            {error && <div className="mx-auto mt-3 max-w-[560px] rounded-[10px] bg-[#f6dcda] px-3.5 py-2.5 text-sm font-semibold text-[#a02c25]">{error}</div>}
           </>
         )}
         <div ref={wallRef}>{showWall && <SignupWall />}</div>
       </section>
 
       {showResults && (
-        <main className="trialmain">
+        <main className="mx-auto max-w-[1400px] px-[18px] pb-[140px] pt-2.5">
           {locked && search && ['completed', 'failed', 'cancelled'].includes(search.status) && <SignupBanner />}
           <Results ads={ads} videos={videos} search={search} busy={busy} trial canExport={false} />
         </main>
       )}
 
       {!showResults && !showWall && (
-        <section className="features">
+        <section className="mx-auto mt-2.5 grid max-w-[1000px] grid-cols-3 gap-3.5 p-[18px] max-[900px]:grid-cols-1">
           {FEATURES.map(([emo, t, d]) => (
-            <div className="feat" key={t}><div className="emo">{emo}</div><h3>{t}</h3><p>{d}</p></div>
+            <div className="rounded-[13px] border border-line bg-white p-5" key={t}><div className="text-[26px]">{emo}</div><h3 className="mb-1.5 mt-2 text-base font-bold">{t}</h3><p className="m-0 text-sm font-normal leading-[1.8] text-muted">{d}</p></div>
           ))}
         </section>
       )}
 
-      <footer className="foot">
+      <footer className="mx-auto mt-[30px] max-w-[760px] px-[18px] pb-[150px] text-center text-[13px] leading-[1.9] text-muted">
         وجود إعلان نشط أو استمراره لفترة طويلة لا يعني بالضرورة أن المنتج رابح أو أن الإعلان يحقق مبيعات.
         المنصة تساعدك على اكتشاف الفرص وجمع المؤشرات فقط. الإعلانات والفيديوهات ملك لأصحابها وتُعرض للمرجعية.
       </footer>

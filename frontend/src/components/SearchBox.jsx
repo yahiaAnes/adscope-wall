@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { errMsg, http } from '../api/client';
 import { splitKeywords } from '../lib/format';
+import { goButton } from '../lib/ui';
 
 /** يصغّر الصورة قبل الرفع (768px JPEG): رفع أصغر وتحليل أسرع. */
 function shrink(file, maxSide = 768) {
@@ -149,10 +150,12 @@ export default function SearchBox({
     if (f && f.type.startsWith('image/')) { e.preventDefault(); handleImage(f); }
   };
 
+  const mobileOrder = mode === 'user' ? ' max-[900px]:order-3 max-[900px]:basis-full' : '';
+
   return (
     <>
       <div
-        className={'kwbox' + (over ? ' over' : '')}
+        className={'flex max-h-[120px] min-h-[44px] min-w-0 flex-1 flex-wrap items-center gap-1.5 overflow-auto rounded-[10px] border border-line bg-white px-2.5 py-1.5 transition focus-within:border-accent focus-within:shadow-[0_0_0_3px_rgba(255,89,56,0.1)]' + mobileOrder + (over ? ' border-accent bg-[#fff6f2]' : '')}
         onClick={(e) => { if (!e.target.closest('button')) inputRef.current?.focus(); }}
         onDragEnter={(e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); setOver(true); } }}
         onDragOver={(e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); setOver(true); } }}
@@ -160,16 +163,16 @@ export default function SearchBox({
         onDrop={onDrop}
       >
         {chip && (
-          <span className={'imgchip' + (chip.err ? ' err' : '')}>
-            {chip.thumb ? <img src={chip.thumb} alt="" /> : null}
-            <span>{chip.msg}</span>
-            <button type="button" onClick={closeChip} title="إغلاق">✕</button>
+          <span className={'inline-flex max-w-full items-center gap-2 rounded-xl py-[3px] pe-1.5 ps-2.5 text-[13px] font-bold ' + (chip.err ? 'bg-[#f6dcda] text-[#a02c25]' : 'bg-[#ffe3db] text-accentDark')}>
+            {chip.thumb ? <img src={chip.thumb} alt="" className="h-[30px] w-[30px] flex-none rounded-lg object-cover" /> : null}
+            <span className="[overflow-wrap:anywhere]">{chip.msg}</span>
+            <button type="button" onClick={closeChip} title="إغلاق" className="flex-none h-[18px] w-[18px] rounded-full bg-accent p-0 text-[11px] text-white">✕</button>
           </span>
         )}
         {kws.map((k, i) => (
-          <span className="chip" key={k + i}>
+          <span className="inline-flex items-center gap-1.5 rounded-[7px] bg-ink py-[3px] pe-1.5 ps-3 text-[13px] text-white" key={k + i}>
             {k}
-            <button type="button" onClick={() => setKws((c) => c.filter((_, j) => j !== i))}>✕</button>
+            <button type="button" onClick={() => setKws((c) => c.filter((_, j) => j !== i))} className="h-[18px] w-[18px] rounded-full bg-white/20 p-0 text-[12px] leading-[18px] text-white">✕</button>
           </span>
         ))}
         <input
@@ -178,12 +181,13 @@ export default function SearchBox({
           onChange={(e) => setText(e.target.value)}
           onKeyDown={onKey}
           onPaste={onPaste}
+          className="min-w-[140px] flex-1 border-0 bg-transparent px-0.5 py-1.5 outline-none"
           placeholder="اكتب كلمة ثم Enter… أو الصق/اسحب صورة المنتج (مثال: montre، parfum، كفر ايفون)"
         />
-        <button type="button" className="kwimg" disabled={analyzing} onClick={() => fileRef.current?.click()} title="ابحث بصورة: ارفع صورة المنتج لاستخراج كلمات مفتاحية">📷</button>
+        <button type="button" className="ms-auto flex-none h-9 w-9 rounded-[10px] bg-[#f3efe4] p-0 text-[17px] hover:bg-[#e8e2d1] disabled:cursor-not-allowed disabled:opacity-50" disabled={analyzing} onClick={() => fileRef.current?.click()} title="ابحث بصورة: ارفع صورة المنتج لاستخراج كلمات مفتاحية">📷</button>
         <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden onChange={(e) => handleImage(e.target.files?.[0])} />
       </div>
-      <button className="go" disabled={busy || analyzing} onClick={submit}>{goLabel}</button>
+      <button className={goButton} disabled={busy || analyzing} onClick={submit}>{goLabel}</button>
     </>
   );
 }

@@ -36,7 +36,7 @@ export function AuthProvider({ children }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-const Splash = () => <div className="splash">…</div>;
+const Splash = () => <div className="grid min-h-screen place-items-center text-[28px] text-muted">…</div>;
 
 export function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();

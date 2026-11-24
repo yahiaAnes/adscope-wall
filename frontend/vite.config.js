@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// React والـ API يعملان على نفس الأصل (origin) عبر الـ proxy، وهذا شرط Sanctum SPA (كوكي الجلسة).
-const backend = process.env.VITE_BACKEND || 'http://127.0.0.1:8000';
+
+const backend = process.env.VITE_BACKEND || 'https://adscope-panel.souqify.app';
 
 export default defineConfig({
   plugins: [react()],

@@ -3,26 +3,27 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { errMsg, fieldErrors } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
 import Logo from '../components/Logo';
+import { goButton } from '../lib/ui';
 
 function Shell({ title, sub, children, foot }) {
   return (
-    <div className="authpage">
-      <div className="authcard">
-        <div className="authlogo"><Logo /></div>
-        <h1>{title}</h1>
-        <p className="authsub">{sub}</p>
+    <div className="grid min-h-screen place-items-center px-5 py-10">
+      <div className="w-full max-w-[420px] rounded-[14px] border border-line bg-white p-7 shadow-[0_1px_2px_rgba(32,32,30,0.05)]">
+        <div className="mb-3.5"><Logo /></div>
+        <h1 className="mb-1 mt-0 text-[22px] font-bold">{title}</h1>
+        <p className="mb-[18px] mt-0 text-sm font-normal leading-[1.8] text-muted">{sub}</p>
         {children}
-        <div className="authfoot">{foot}</div>
+        <div className="mt-[18px] text-center text-sm text-muted [&_a]:font-extrabold [&_a]:text-accentDark [&_a]:no-underline">{foot}</div>
       </div>
     </div>
   );
 }
 
 const Field = ({ label, error, ...p }) => (
-  <label className="field">
-    <span>{label}</span>
-    <input {...p} className={error ? 'bad' : ''} />
-    {error && <em>{error}</em>}
+  <label className="mb-3.5 block">
+    <span className="mb-1.5 block text-[13px] font-semibold">{label}</span>
+    <input {...p} className={'w-full rounded-[10px] border bg-white px-3.5 py-3 ' + (error ? 'border-bad' : 'border-line') + ' focus:border-accent focus:outline-none'} />
+    {error && <em className="mt-1.5 block text-[13px] not-italic text-bad">{error}</em>}
   </label>
 );
 
@@ -52,13 +53,13 @@ export function Login() {
     <Shell title="تسجيل الدخول" sub="أهلًا بعودتك. تابع بحثك عن الإعلانات والمنتجات."
       foot={<>ليس لديك حساب؟ <Link to="/register">أنشئ حسابًا مجانيًا</Link></>}>
       <form onSubmit={submit} noValidate>
-        {top && <div className="formerr">{top}</div>}
+        {top && <div className="mb-3.5 rounded-[10px] bg-[#f6dcda] px-3 py-2.5 text-sm font-semibold text-[#a02c25]">{top}</div>}
         <Field label="البريد الإلكتروني" type="email" dir="ltr" autoComplete="email" value={f.email} error={errs.email}
           onChange={(e) => setF({ ...f, email: e.target.value })} />
         <Field label="كلمة المرور" type="password" dir="ltr" autoComplete="current-password" value={f.password} error={errs.password}
           onChange={(e) => setF({ ...f, password: e.target.value })} />
-        <label className="tog"><input type="checkbox" checked={f.remember} onChange={(e) => setF({ ...f, remember: e.target.checked })} /> تذكّرني على هذا الجهاز</label>
-        <button className="go wide" disabled={busy}>{busy ? 'جارٍ الدخول…' : 'دخول'}</button>
+        <label className="mt-2.5 flex cursor-pointer items-center gap-2 text-[13px]"><input type="checkbox" className="accent-accent" checked={f.remember} onChange={(e) => setF({ ...f, remember: e.target.checked })} /> تذكّرني على هذا الجهاز</label>
+        <button className={goButton + ' mt-2.5 w-full'} disabled={busy}>{busy ? 'جارٍ الدخول…' : 'دخول'}</button>
       </form>
     </Shell>
   );
@@ -89,7 +90,7 @@ export function Register() {
     <Shell title="إنشاء حساب" sub="الاستعمال مجاني. أنشئ حسابك وتابع التصفح بلا حدود التجربة."
       foot={<>لديك حساب؟ <Link to="/login">سجّل الدخول</Link></>}>
       <form onSubmit={submit} noValidate>
-        {top && <div className="formerr">{top}</div>}
+        {top && <div className="mb-3.5 rounded-[10px] bg-[#f6dcda] px-3 py-2.5 text-sm font-semibold text-[#a02c25]">{top}</div>}
         <Field label="الاسم" autoComplete="name" value={f.name} error={errs.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
         <Field label="البريد الإلكتروني" type="email" dir="ltr" autoComplete="email" value={f.email} error={errs.email}
           onChange={(e) => setF({ ...f, email: e.target.value })} />
@@ -97,7 +98,7 @@ export function Register() {
           onChange={(e) => setF({ ...f, password: e.target.value })} />
         <Field label="تأكيد كلمة المرور" type="password" dir="ltr" autoComplete="new-password" value={f.password_confirmation}
           error={errs.password_confirmation} onChange={(e) => setF({ ...f, password_confirmation: e.target.value })} />
-        <button className="go wide" disabled={busy}>{busy ? 'جارٍ الإنشاء…' : 'إنشاء الحساب'}</button>
+        <button className={goButton + ' mt-2.5 w-full'} disabled={busy}>{busy ? 'جارٍ الإنشاء…' : 'إنشاء الحساب'}</button>
       </form>
     </Shell>
   );

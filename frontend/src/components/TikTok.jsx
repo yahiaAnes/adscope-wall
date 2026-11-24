@@ -3,26 +3,27 @@ import { fmtNum, safeUrl } from '../lib/format';
 
 export function TikTokGrid({ videos, onWatch }) {
   return (
-    <div className="tt-cards">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-3.5">
       {videos.map((v) => (
-        <div className="tt-card" key={v.id}>
-          <button type="button" className="tt-thumb" aria-label="مشاهدة الفيديو" onClick={() => onWatch(v)}
+        <div className="flex flex-col overflow-hidden rounded-[13px] border border-line bg-white" key={v.id}>
+          <button type="button" aria-label="مشاهدة الفيديو" onClick={() => onWatch(v)}
+            className="relative flex aspect-[9/16] w-full cursor-pointer items-center justify-center border-0 bg-[#0b0d10] bg-cover bg-center p-0"
             style={safeUrl(v.cover) ? { backgroundImage: `url("${v.cover.replace(/"/g, '%22')}")` } : undefined}>
-            {!safeUrl(v.cover) && <div className="tt-noimg">لا توجد صورة مصغّرة</div>}
-            <div className="tt-play">▶</div>
-            {v.verified && <span className="tt-badge">oEmbed ✓</span>}
+            {!safeUrl(v.cover) && <div className="px-3 py-3 text-center text-[13px] text-[#9aa3af]">لا توجد صورة مصغّرة</div>}
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-black/55 text-[22px] text-white">▶</div>
+            {v.verified && <span className="absolute start-2 top-2 rounded-md bg-black/65 px-2 py-0.5 text-[11px] text-white">oEmbed ✓</span>}
           </button>
-          <div className="tt-body">
-            <div className="tt-author">{v.author ? '@' + v.author : ''}</div>
-            <div className="tt-caption" dir="auto">{v.caption}</div>
-            <div className="tt-stats">
+          <div className="flex flex-1 flex-col gap-1.5 px-3 pb-3 pt-2.5">
+            <div className="text-right text-sm font-bold" dir="ltr">{v.author ? '@' + v.author : ''}</div>
+            <div className="line-clamp-3 min-h-[3.9em] text-[13px] text-muted" dir="auto">{v.caption}</div>
+            <div className="flex flex-wrap gap-2.5 text-xs text-muted">
               {v.views > 0 && <span>👁 {fmtNum(v.views)}</span>}
               {v.likes > 0 && <span>♥ {fmtNum(v.likes)}</span>}
               {v.keyword && <span>🔎 {v.keyword}</span>}
             </div>
-            <div className="tt-actions">
-              <button type="button" onClick={() => onWatch(v)}>مشاهدة</button>
-              <a href={safeUrl(v.url)} target="_blank" rel="noopener noreferrer">فتح في تيك توك</a>
+            <div className="mt-auto flex gap-2">
+              <button type="button" onClick={() => onWatch(v)} className="flex-1 cursor-pointer rounded-[10px] border border-line bg-white px-2 py-[7px] text-center text-[13px] font-medium text-ink">مشاهدة</button>
+              <a href={safeUrl(v.url)} target="_blank" rel="noopener noreferrer" className="flex-1 cursor-pointer rounded-[10px] border border-line bg-white px-2 py-[7px] text-center text-[13px] font-medium text-ink no-underline">فتح في تيك توك</a>
             </div>
           </div>
         </div>
@@ -57,10 +58,10 @@ export function TikTokModal({ video, onClose }) {
 
   if (!video) return null;
   return (
-    <div className="tt-modal open" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="tt-modal-box" role="dialog" aria-modal="true">
-        <button type="button" className="tt-modal-close" onClick={onClose}>إغلاق ✕</button>
-        <div className="tt-modal-body" ref={box} />
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="max-h-[94vh] w-[min(100%,360px)] overflow-auto rounded-[14px] bg-white p-3" role="dialog" aria-modal="true">
+        <button type="button" className="sticky top-0 z-[2] mb-1.5 float-left cursor-pointer rounded-[10px] border border-line bg-white px-2.5 py-1 font-sans text-[13px] font-semibold" onClick={onClose}>إغلاق ✕</button>
+        <div className="min-h-[200px] clear-both" ref={box} />
       </div>
     </div>
   );

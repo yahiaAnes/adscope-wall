@@ -9,6 +9,7 @@ import Results from '../components/Results';
 import SearchBox from '../components/SearchBox';
 import Sidebar, { DEFAULT_FILTERS } from '../components/Sidebar';
 import { useSearchSession } from '../hooks/useSearchSession';
+import { ghostButton } from '../lib/ui';
 
 export default function AppPage() {
   const { user, logout } = useAuth();
@@ -61,20 +62,20 @@ export default function AppPage() {
   return (
     <>
       <TopLine search={search} />
-      <header className="top">
+      <header className="sticky top-0 z-50 flex flex-wrap items-center gap-3.5 border-b border-line bg-[rgba(245,242,234,0.92)] px-5 py-3 backdrop-blur-[10px]">
         <Logo to="/app" />
         <SearchBox mode="user" kws={kws} setKws={setKws} maxKeywords={lim.max_keywords} busy={busy} onSubmit={submit} onImageId={setImageId} />
-        <div className="usermenu">
+        <div className="flex items-center gap-2 whitespace-nowrap font-bold text-sm">
           <span title={user?.email}>👤 {user?.name}</span>
-          <button className="ghost" onClick={onLogout}>خروج</button>
+          <button className={ghostButton} onClick={onLogout}>خروج</button>
         </div>
       </header>
 
-      {error && <div className="apperr">{error}</div>}
+      {error && <div className="mx-[18px] mt-3 rounded-[10px] bg-[#f6dcda] px-3.5 py-2.5 text-sm font-semibold text-[#a02c25]">{error}</div>}
 
-      <div className="layout">
+      <div className="grid min-h-[calc(100vh-71px)] grid-cols-[270px_minmax(0,1fr)] max-[900px]:grid-cols-1">
         <Sidebar f={f} setF={setF} history={history} onLoad={session.load} activeId={search?.id} disabled={busy} />
-        <main>
+        <main className="min-w-0 px-[22px] pb-[120px] pt-[18px] max-[900px]:px-3 max-[900px]:pb-[120px] max-[900px]:pt-3.5">
           <Results
             ads={ads}
             videos={videos}

@@ -3,8 +3,10 @@ import { adsToCsv, downloadFile } from '../lib/format';
 import { Advertisers, AdsTable, Wall } from './AdViews';
 import AdDrawer from './AdDrawer';
 import { TikTokGrid, TikTokModal } from './TikTok';
+import { bar, emptyBox, emptyTitle, ghostButton } from '../lib/ui';
 
 const lc = (s) => String(s || '').toLowerCase();
+const viewButton = (on) => 'cursor-pointer rounded-md px-3.5 py-[7px] text-[13.5px] ' + (on ? 'bg-white font-bold text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)]' : 'bg-transparent font-medium text-muted');
 
 /**
  * منطقة النتائج: 4 عروض (جدار / جدول / معلنون / تيك توك) + بحث وفلاتر محلية + تصدير.
@@ -57,22 +59,22 @@ export default function Results({ ads, videos, search, busy, trial, onClearKeywo
   if (isTik) {
     if (!videos.length) {
       body = (
-        <div className="empty">
-          <b>{busy && tikWanted ? 'جارٍ جلب الفيديوهات…' : 'لا توجد فيديوهات'}</b>
+        <div className={emptyBox}>
+          <b className={emptyTitle}>{busy && tikWanted ? 'جارٍ جلب الفيديوهات…' : 'لا توجد فيديوهات'}</b>
           {tikWanted ? 'ستظهر فيديوهات تيك توك هنا فور وصولها.' : 'لم تُفعَّل فيديوهات تيك توك في هذا البحث.'}
         </div>
       );
     } else if (!shownVideos.length) {
-      body = <div className="empty"><b>لا نتائج</b>غيّر البحث.</div>;
+      body = <div className={emptyBox}><b className={emptyTitle}>لا نتائج</b>غيّر البحث.</div>;
     } else {
       body = <TikTokGrid videos={shownVideos} onWatch={setWatching} />;
     }
   } else if (!ads.length) {
     body = busy && adsWanted
-      ? <div className="empty"><b>جارٍ جلب الإعلانات…</b>ستظهر هنا فور وصولها.</div>
-      : <div className="empty"><b>{hasAny ? 'لا توجد إعلانات' : 'ابدأ باستخراج الإعلانات'}</b>{hasAny ? 'لا توجد إعلانات لهذه الكلمات.' : 'أضف كلمات مفتاحية في الأعلى واضغط Enter، ثم «استخرج».'}</div>;
+      ? <div className={emptyBox}><b className={emptyTitle}>جارٍ جلب الإعلانات…</b>ستظهر هنا فور وصولها.</div>
+      : <div className={emptyBox}><b className={emptyTitle}>{hasAny ? 'لا توجد إعلانات' : 'ابدأ باستخراج الإعلانات'}</b>{hasAny ? 'لا توجد إعلانات لهذه الكلمات.' : 'أضف كلمات مفتاحية في الأعلى واضغط Enter، ثم «استخرج».'}</div>;
   } else if (!shownAds.length) {
-    body = <div className="empty"><b>لا نتائج</b>غيّر الفلاتر أو البحث.</div>;
+    body = <div className={emptyBox}><b className={emptyTitle}>لا نتائج</b>غيّر الفلاتر أو البحث.</div>;
  } else if (view === 'table') {
     body = <AdsTable ads={shownAds} onOpen={setSelected} />;
   } else if (view === 'advs') {
@@ -89,48 +91,48 @@ export default function Results({ ads, videos, search, busy, trial, onClearKeywo
           أوقف <code>dev.sh</code> وأعد تشغيله ثم ابحث من جديد.
         </div>
       )} */}
-      <div className="bar">
-        <div className="views">
-          <button className={view === 'wall' ? 'on' : ''} onClick={() => setView('wall')}>🧱 الجدار</button>
-          <button className={view === 'table' ? 'on' : ''} onClick={() => setView('table')}>📋 الجدول</button>
-          <button className={view === 'advs' ? 'on' : ''} onClick={() => setView('advs')}>🏪 المعلنون</button>
-          <button className={view === 'tiktok' ? 'on' : ''} onClick={() => setView('tiktok')}>🎵 تيك توك{videos.length ? ` (${videos.length})` : ''}</button>
+      <div className={bar}>
+        <div className="flex gap-1 rounded-lg bg-[#ebe7da] p-[3px]">
+          <button className={viewButton(view === 'wall')} onClick={() => setView('wall')}>🧱 الجدار</button>
+          <button className={viewButton(view === 'table')} onClick={() => setView('table')}>📋 الجدول</button>
+          <button className={viewButton(view === 'advs')} onClick={() => setView('advs')}>🏪 المعلنون</button>
+          <button className={viewButton(view === 'tiktok')} onClick={() => setView('tiktok')}>🎵 تيك توك{videos.length ? ` (${videos.length})` : ''}</button>
         </div>
-        <input className="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={isTik ? 'بحث في الوصف، الحساب…' : 'بحث في النص، المعلن، الرابط…'} />
+        <input className="min-w-[200px] flex-1 rounded-[10px] border border-line bg-white px-[13px] py-[9px]" value={q} onChange={(e) => setQ(e.target.value)} placeholder={isTik ? 'بحث في الوصف، الحساب…' : 'بحث في النص، المعلن، الرابط…'} />
         {isTik ? (
-          <select className="ghost" value={vSort} onChange={(e) => setVSort(e.target.value)}>
+          <select className={ghostButton} value={vSort} onChange={(e) => setVSort(e.target.value)}>
             <option value="api">كما وصلت من البحث</option>
             <option value="views">الأكثر مشاهدة</option>
             <option value="likes">الأكثر إعجابًا</option>
           </select>
         ) : (
           <>
-            <select className="ghost" value={fKind} onChange={(e) => setFKind(e.target.value)}>
+            <select className={ghostButton} value={fKind} onChange={(e) => setFKind(e.target.value)}>
               <option value="">كل المحتوى</option><option value="video">فيديو فقط</option><option value="image">صور فقط</option>
             </select>
-            <select className="ghost" value={fSort} onChange={(e) => setFSort(e.target.value)}>
+            <select className={ghostButton} value={fSort} onChange={(e) => setFSort(e.target.value)}>
               <option value="days">الأطول تشغيلاً</option><option value="new">الأحدث</option>
             </select>
           </>
         )}
       </div>
 
-      <div className="bar" style={{ marginTop: -6 }}>
+      <div className={bar + ' -mt-1.5'}>
         {onClearKeywords && keywordCount > 0 && (
           <>
-            <span className="sum">{keywordCount} كلمة</span>
-            <button className="ghost" onClick={onClearKeywords}>مسح الكلمات</button>
+            <span className="text-[13px] text-muted">{keywordCount} كلمة</span>
+            <button className={ghostButton} onClick={onClearKeywords}>مسح الكلمات</button>
           </>
         )}
-        <span className="sum">
+        <span className="text-[13px] text-muted">
           {hasAny ? `${isTik ? shownVideos.length : shownAds.length} / ${isTik ? videos.length : ads.length} ${isTik ? 'فيديو' : 'إعلان'}` : ''}
         </span>
-        {adv && !isTik && <span className="advtag">🏪 {adv.name} <button onClick={() => setAdv(null)}>✕</button></span>}
-        <span style={{ flex: 1 }} />
+        {adv && !isTik && <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#ffe3db] py-1 pe-1.5 ps-3 text-[13px] font-bold text-accentDark">🏪 {adv.name} <button className="h-[18px] w-[18px] cursor-pointer rounded-full p-0 text-[11px] font-extrabold text-accentDark" onClick={() => setAdv(null)}>✕</button></span>}
+        <span className="flex-1" />
         {canExport && !isTik && ads.length > 0 && (
           <>
-            <button className="ghost" onClick={exportCsv}>CSV ⬇</button>
-            <button className="ghost" onClick={exportJson}>JSON ⬇</button>
+            <button className={ghostButton} onClick={exportCsv}>CSV ⬇</button>
+            <button className={ghostButton} onClick={exportJson}>JSON ⬇</button>
           </>
         )}
       </div>
