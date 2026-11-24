@@ -89,7 +89,7 @@ export default function AdDrawer({ ads, selectedId, onClose, onSelect }) {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {safeUrl(ad.ad_url) && <a href={ad.ad_url} target="_blank" rel="noopener noreferrer" className="rounded-[10px] bg-ink px-3.5 py-[9px] text-[13px] font-bold text-white no-underline">عرض في المكتبة ↗</a>}
-                  {safeUrl(ad.landing_url) && <a className="rounded-[10px] bg-[#f0ece0] px-3.5 py-[9px] text-[13px] font-bold text-ink no-underline" href={ad.landing_url} target="_blank" rel="noopener noreferrer">رابط الوجهة ↗</a>}
+                  {safeUrl(ad.landing_url) && <a className="rounded-[10px] bg-[#f0ece0] px-3.5 py-[9px] text-[13px] font-bold text-ink no-underline" href={ad.landing_url} target="_blank" rel="noopener noreferrer">رابط صفحة الهبوط ↗</a>}
                   {safeUrl(ad.page_url) && <a className="rounded-[10px] bg-[#f0ece0] px-3.5 py-[9px] text-[13px] font-bold text-ink no-underline" href={ad.page_url} target="_blank" rel="noopener noreferrer">صفحة المعلن ↗</a>}
                   {m?.src && <a className="rounded-[10px] bg-[#f0ece0] px-3.5 py-[9px] text-[13px] font-bold text-ink no-underline" href={m.src} target="_blank" rel="noopener noreferrer" download>الوسائط ↗</a>}
                 </div>
