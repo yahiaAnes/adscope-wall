@@ -121,7 +121,7 @@ export default function Landing() {
 
       <footer className="mx-auto mt-[30px] max-w-[760px] px-[18px] pb-[150px] text-center text-[13px] leading-[1.9] text-muted">
         وجود إعلان نشط أو استمراره لفترة طويلة لا يعني بالضرورة أن المنتج رابح أو أن الإعلان يحقق مبيعات.
-        المنصة تساعدك على اكتشاف الفرص وجمع المؤشرات فقط. الإعلانات والفيديوهات ملك لأصحابها وتُعرض للمرجعية.
+        المنصة تساعدك على اكتشاف الفرص وجمع المؤشرات.
       </footer>
 
       {search && !dockHidden && (
