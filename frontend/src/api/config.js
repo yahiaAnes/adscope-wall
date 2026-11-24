@@ -13,11 +13,15 @@ const FALLBACK = {
 let cache = null;
 let inflight = null;
 
+const valid = (c) => !!(c && c.limits && c.limits.user && c.limits.trial);
+
 export function useConfig() {
   const [cfg, setCfg] = useState(cache || FALLBACK);
   useEffect(() => {
     if (cache) return;
-    inflight ??= http.get('/api/config').then((r) => (cache = r.data)).catch(() => FALLBACK);
+    inflight ??= http.get('/api/config')
+      .then((r) => (cache = valid(r.data) ? r.data : FALLBACK))
+      .catch(() => FALLBACK);
     inflight.then((c) => setCfg(c));
   }, []);
   return cfg;
