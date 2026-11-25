@@ -74,10 +74,44 @@ export default function Landing() {
       </header>
 
       <section className="relative mx-auto max-w-[860px] px-[18px] pb-[30px] pt-14 text-center before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line before:content-[''] max-[900px]:pt-[30px]">
-        <span className="mb-[18px] inline-flex items-center gap-1.5 rounded-lg border border-[#ffd2c5] bg-white px-[13px] py-[5px] text-[12.5px] font-semibold tracking-[0.2px] text-accentDark before:h-[7px] before:w-[7px] before:flex-none before:rounded-full before:bg-accent before:content-['']">استعلام مباشر من مكتبة إعلانات ميتا · تيك توك</span>
-        <h1 className="mb-3 mt-0 text-[clamp(24px,4vw,34px)] font-extrabold leading-[1.5] tracking-[-0.4px]">اعرف ما يعلن عنه المنافسون في الجزائر <b className="text-accent">قبل أن تصرف دينارًا</b> على الإعلانات</h1>
-        <p className="mx-auto mb-7 mt-0 max-w-[600px] text-[15.5px] font-normal leading-[1.9] text-muted">ابحث بكلمات مفتاحية أو بصورة المنتج، وشاهد إعلانات ميتا وفيديوهات تيك توك المرتبطة به في مكان واحد.</p>
+        <div className="text-center" dir="rtl">
+          {/* Badge */}
+          <span className="mb-6 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-[13px] py-[6px] text-[12.5px] font-semibold tracking-[0.2px] before:h-[7px] before:w-[7px] before:flex-none before:rounded-full before:bg-[#FBB430] before:content-['']">
+            استعلام مباشر من مكتبة إعلانات ميتا · وفيديوهات تيك توك
+          </span>
 
+          {/* Headline */}
+          <h1 className="mx-auto mb-5 mt-0 max-w-[820px] text-[clamp(26px,4.6vw,44px)] font-extrabold leading-[1.6] tracking-[-0.4px]">
+            اعرف ما يعلن عنه المنافسون في الجزائر{" "}
+            <span className="relative inline-block -rotate-[1.5deg] rounded-xl bg-[#FBB430] px-3 pb-1 text-[#14161C] shadow-[0_6px_0_rgba(0,0,0,0.25)]">
+              قبل أن تصرف دينارًا
+            </span>{" "}
+            على الإعلانات
+          </h1>
+
+          {/* Subtitle */}
+          <p className="mx-auto mb-8 mt-0 max-w-[620px] text-[clamp(15px,2vw,19px)] font-normal leading-[2] text-black/85">
+            ابحث بكلمات مفتاحية أو بصورة المنتج، وشاهد إعلانات ميتا وفيديوهات تيك توك المرتبطة به{" "}
+            <span className="relative inline-block whitespace-nowrap">
+              في مكان واحد
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 200 12"
+                preserveAspectRatio="none"
+                className="absolute -bottom-2 left-0 h-[10px] w-full text-[#1EB6F0]"
+              >
+                <path
+                  d="M3 8 C 50 3, 120 3, 197 6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+            .
+          </p>
+        </div>
         {!showWall && (
           <>
             <div className="flex items-stretch gap-2.5 rounded-[13px] border border-line bg-white p-2.5 text-right shadow-[0_1px_2px_rgba(32,32,30,0.05)] max-[900px]:flex-col" id="trialbox">
