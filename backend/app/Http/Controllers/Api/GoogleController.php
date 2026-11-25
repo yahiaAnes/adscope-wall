@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -15,33 +17,37 @@ class GoogleController extends Controller
     /**
      * Redirect the user to Google's OAuth consent screen.
      */
-    public function redirect(Request $request): RedirectResponse
+    public function redirect(Request $request)
     {
         // Optional: remember where to send the user after login.
         if ($request->filled('redirect')) {
             $request->session()->put('oauth_redirect', $request->string('redirect')->toString());
         }
 
-        return Socialite::driver('google')
-            ->scopes(['openid', 'profile', 'email'])
-            ->with(['prompt' => 'select_account'])
-            ->redirect();
+        // These routes are reachable from a plain browser click (<a href>), so a
+        // failure must render a readable HTML page — never a JSON error body.
+        try {
+            return Socialite::driver('google')
+                ->scopes(['openid', 'profile', 'email'])
+                ->with(['prompt' => 'select_account'])
+                ->redirect();
+        } catch (\Throwable $e) {
+            return $this->failure($e, 'تعذّر بدء تسجيل الدخول', 'redirect');
+        }
     }
 
     /**
      * Handle the callback from Google, create/login the user, then send
      * the SPA back to the frontend with a session cookie.
      */
-    public function callback(Request $request): RedirectResponse
+    public function callback(Request $request)
     {
-        $frontend = rtrim(env('FRONTEND_URL', 'http://localhost:5173'), '/');
+        $frontend = $this->frontendUrl();
 
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (\Throwable $e) {
-            report($e);
-
-            return redirect($frontend.'/login?oauth=error');
+            return $this->failure($e, 'تعذّر إكمال تسجيل الدخول', 'callback');
         }
 
         $user = User::where('google_id', $googleUser->getId())
@@ -76,5 +82,29 @@ class GoogleController extends Controller
         $separator = str_contains($target, '?') ? '&' : '?';
 
         return redirect($frontend.$target.$separator.'oauth=success');
+    }
+
+    /**
+     * Log the real cause, then render a friendly HTML page (never JSON, never a
+     * stack trace) so a broken deploy doesn't dump internals into the browser.
+     */
+    private function failure(\Throwable $e, string $heading, string $retryAction): Response
+    {
+        Log::error('Google OAuth failed ('.$retryAction.'): '.$e->getMessage(), [
+            'exception' => $e,
+        ]);
+
+        $frontend = $this->frontendUrl();
+
+        return response()->view('auth.error', [
+            'heading' => $heading,
+            'retryUrl' => route('oauth.google.redirect'),
+            'loginUrl' => $frontend.'/login',
+        ], 500);
+    }
+
+    private function frontendUrl(): string
+    {
+        return rtrim((string) config('services.frontend_url', env('FRONTEND_URL', 'http://localhost:5173')), '/');
     }
 }

@@ -25,6 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn ($request, $e) => $request->is('api/*') || $request->expectsJson()
+            // The Google OAuth routes are opened by the browser (plain <a href>
+            // click, then a redirect back from Google). They live under /api for
+            // the reverse-proxy prefix, but their failures must render an HTML
+            // page, not a JSON body.
+            fn ($request, $e) => ($request->is('api/*') && ! $request->is('api/auth/google/*'))
+                || $request->expectsJson()
         );
     })->create();
