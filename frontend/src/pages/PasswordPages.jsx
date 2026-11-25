@@ -56,7 +56,7 @@ export function ForgotPassword() {
         {ok && <div className="mb-3.5 rounded-[10px] bg-[#dcfce7] px-3 py-2.5 text-sm font-semibold text-[#166534]">{ok}</div>}
         <Field label="البريد الإلكتروني" type="email" dir="ltr" autoComplete="email" value={f.email} error={errs.email}
           onChange={(e) => setF({ ...f, email: e.target.value })} />
-        <button className={goButton + ' mt-2.5 w-full'} disabled={busy}>{busy ? 'جارٍ الإرسال…' : 'إرسال رابط إعادة التعيين'}</button>
+        <button className={goButton + ' mt-2.5 w-full'} disabled={busy}>{busy ? 'جارٍ الإرسال …' : 'إرسال رابط إعادة التعيين'}</button>
       </form>
     </Shell>
   );
