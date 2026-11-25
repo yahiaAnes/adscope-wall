@@ -58,7 +58,10 @@ export function Login() {
           onChange={(e) => setF({ ...f, email: e.target.value })} />
         <Field label="كلمة المرور" type="password" dir="ltr" autoComplete="current-password" value={f.password} error={errs.password}
           onChange={(e) => setF({ ...f, password: e.target.value })} />
-        <label className="mt-2.5 flex cursor-pointer items-center gap-2 text-[13px]"><input type="checkbox" className="accent-accent" checked={f.remember} onChange={(e) => setF({ ...f, remember: e.target.checked })} /> تذكّرني على هذا الجهاز</label>
+        <div className="mt-2.5 flex items-center justify-between">
+          <label className="flex cursor-pointer items-center gap-2 text-[13px]"><input type="checkbox" className="accent-accent" checked={f.remember} onChange={(e) => setF({ ...f, remember: e.target.checked })} /> تذكّرني على هذا الجهاز</label>
+          <Link to="/forgot-password" className="text-[13px] font-extrabold text-accentDark no-underline">نسيت كلمة المرور؟</Link>
+        </div>
         <button className={goButton + ' mt-2.5 w-full'} disabled={busy}>{busy ? 'جارٍ الدخول…' : 'دخول'}</button>
       </form>
     </Shell>
@@ -78,7 +81,7 @@ export function Register() {
     setBusy(true); setErrs({}); setTop('');
     try {
       await register(f);
-      nav('/app', { replace: true });
+      nav('/verify-email', { replace: true });
     } catch (err) {
       const fe = fieldErrors(err);
       setErrs(fe);

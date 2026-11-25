@@ -32,7 +32,22 @@ export function AuthProvider({ children }) {
     try { await http.post('/api/logout'); } finally { setUser(null); }
   }, []);
 
-  const value = useMemo(() => ({ user, loading, login, register, logout }), [user, loading, login, register, logout]);
+  const resendVerification = useCallback(async () => {
+    await http.post('/api/email/verify/resend');
+  }, []);
+
+  const forgotPassword = useCallback(async (email) => {
+    await http.post('/api/password/forgot', { email });
+  }, []);
+
+  const resetPassword = useCallback(async (payload) => {
+    await http.post('/api/password/reset', payload);
+  }, []);
+
+  const value = useMemo(() => ({
+    user, loading, login, register, logout,
+    resendVerification, forgotPassword, resetPassword,
+  }), [user, loading, login, register, logout, resendVerification, forgotPassword, resetPassword]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

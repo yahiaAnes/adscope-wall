@@ -14,6 +14,14 @@ Route::middleware('throttle:10,1')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
 });
 
+// ---- Email verification -----------------------------------------------------
+Route::get('/email/verify/{id}', [AuthController::class, 'verify'])->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
+Route::post('/email/verify/resend', [AuthController::class, 'resend'])->middleware('throttle:3,1')->name('verification.resend');
+
+// ---- Password forgot / reset ------------------------------------------------
+Route::post('/password/forgot', [AuthController::class, 'forgotPassword'])->middleware('throttle:3,1')->name('password.forgot');
+Route::post('/password/reset', [AuthController::class, 'resetPassword'])->middleware('throttle:10,1')->name('password.reset');
+
 // ---- Free trial (no account): one search per visitor ----------------------
 Route::prefix('trial')->name('trial.')->group(function () {
     Route::get('/status', [TrialController::class, 'status'])->name('status');
