@@ -66,7 +66,7 @@ export default function Landing() {
   return (
     <>
       <TopLine search={search} />
-      <header className="sticky top-0 z-50 flex items-center gap-3.5 border-b border-line bg-[rgba(245,242,234,0.92)] px-5 py-3 backdrop-blur-[10px]">
+      <header className="sticky top-0 z-50 flex items-center gap-3.5 border-b border-line bg-[rgba(246, 240, 226, 0.92)] px-5 py-3 backdrop-blur-[10px]">
         <Logo />
         <span className="flex-1" />
         <Link className={ghostButton + ' inline-flex items-center no-underline'} to="/login">تسجيل الدخول</Link>
