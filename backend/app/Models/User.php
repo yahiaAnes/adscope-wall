@@ -14,7 +14,7 @@ class User extends Authenticatable implements FilamentUser
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'password', 'locale', 'last_login_at'];
+    protected $fillable = ['name', 'email', 'role', 'password', 'locale', 'last_login_at'];
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -39,7 +39,6 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->email !== null
-            && mb_strtolower($this->email) === mb_strtolower((string) config('adscope.admin_email'));
+        return $this->role === 'boss' || $this->role === 'seller';
     }
 }

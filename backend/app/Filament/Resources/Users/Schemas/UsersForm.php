@@ -33,14 +33,14 @@ class UsersForm
                             ->maxLength(255)
                             ->unique(ignoreRecord: true)
                             ->columnSpan(1),
-                        Select::make('locale')
-                            ->label('Preferred locale')
+                        Select::make('role')
+                            ->label('Role')
                             ->options([
-                                'ar' => 'Arabic',
-                                'fr' => 'French',
-                                'en' => 'English',
+                                'user' => 'User',
+                                'seller' => 'Seller',
+                                'boss' => 'Boss',
                             ])
-                            ->default('ar')
+                            ->default('user')
                             ->required()
                             ->native(false)
                             ->columnSpan(1),

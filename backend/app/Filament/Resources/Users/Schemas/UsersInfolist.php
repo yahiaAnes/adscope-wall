@@ -29,19 +29,19 @@ class UsersInfolist
                             ->copyable()
                             ->copyMessage('Email copied')
                             ->iconColor('gray'),
-                        TextEntry::make('locale')
-                            ->label('Locale')
+                        TextEntry::make('role')
+                            ->label('Role')
                             ->badge()
                             ->formatStateUsing(fn (?string $state): string => match ($state) {
-                                'ar' => 'Arabic',
-                                'fr' => 'French',
-                                'en' => 'English',
+                                'user' => 'User',
+                                'seller' => 'Seller',
+                                'boss' => 'Boss',
                                 default => $state ?? '—',
                             })
                             ->color(fn (?string $state): string => match ($state) {
-                                'ar' => 'success',
-                                'fr' => 'info',
-                                'en' => 'warning',
+                                'user' => 'success',
+                                'seller' => 'info',
+                                'boss' => 'warning',
                                 default => 'gray',
                             })
                             ->icon(Heroicon::OutlinedLanguage),
