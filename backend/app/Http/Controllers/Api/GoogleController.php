@@ -44,6 +44,21 @@ class GoogleController extends Controller
     {
         $frontend = $this->frontendUrl();
 
+        // Most common production failure: the login was STARTED on one host but
+        // Google calls this route back on another (e.g. the user opened
+        // adscope.souqify.app but GOOGLE_REDIRECT_URI points at
+        // adscope-panel.souqify.app). The session cookie — and with it the OAuth
+        // `state` — is host-scoped, so the browser never sends it here and the
+        // exchange fails with a generic "invalid state". Say so explicitly.
+        if (! $request->filled('state') || ! $request->session()->has('state')) {
+            return $this->failure(
+                new \RuntimeException('OAuth callback arrived without a matching state in this host\'s session (started on '.$request->getHost().').'),
+                'انتهت صلاحية الجلسة',
+                'callback',
+                'لم نتمكّن من إكمال تسجيل الدخول. غالبًا انتهت صلاحية الجلسة أو أنَّ الصفحة فُتحت من نطاق مختلف. أعد المحاولة من نفس الرابط.',
+            );
+        }
+
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (\Throwable $e) {
@@ -88,7 +103,7 @@ class GoogleController extends Controller
      * Log the real cause, then render a friendly HTML page (never JSON, never a
      * stack trace) so a broken deploy doesn't dump internals into the browser.
      */
-    private function failure(\Throwable $e, string $heading, string $retryAction): Response
+    private function failure(\Throwable $e, string $heading, string $retryAction, ?string $message = null): Response
     {
         Log::error('Google OAuth failed ('.$retryAction.'): '.$e->getMessage(), [
             'exception' => $e,
@@ -98,6 +113,7 @@ class GoogleController extends Controller
 
         return response()->view('auth.error', [
             'heading' => $heading,
+            'message' => $message ?? 'حدث خطأ غير متوقع أثناء تسجيل الدخول باستخدام Google. حاول مرة أخرى.',
             'retryUrl' => route('oauth.google.redirect'),
             'loginUrl' => $frontend.'/login',
         ], 500);
