@@ -66,7 +66,7 @@ export default function Landing() {
   return (
     <>
       <TopLine search={search} />
-      <header className="sticky top-0 z-50 flex items-center gap-3.5 border-b border-line bg-[rgba(246, 240, 226, 0.92)] px-5 py-3 backdrop-blur-[10px]">
+      <header className="sticky top-0 z-50 flex items-center gap-3.5 border-b border-line bg-[rgba(245,242,234,0.92)] px-5 py-3 backdrop-blur-[10px]">
         <Logo />
         <span className="flex-1" />
         <Link className={ghostButton + ' inline-flex items-center no-underline'} to="/login">تسجيل الدخول</Link>
@@ -74,28 +74,9 @@ export default function Landing() {
       </header>
 
       <section className="relative mx-auto max-w-[860px] px-[18px] pb-[30px] pt-14 text-center before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line before:content-[''] max-[900px]:pt-[30px]">
-       
-        <section dir="rtl" className="relative overflow-hidden bg-[#101113] px-5 py-16 text-center md:py-24">
-          <div className="mx-auto max-w-[1500px]">
-
-            <h1 className="m-0 text-[clamp(34px,6.5vw,86px)] font-extrabold leading-[1.5] tracking-[-2px] text-[#f5f5f6]">
-              اعرف ما يعلن عنه المنافسون في الجزائر،
-              <span className="relative mx-2 inline-block rounded-[18px] bg-[#ffb52e] px-4 py-0 text-[#101113]">
-                قبل أن تصرف دينارًا
-              </span>
-              على الإعلانات
-            </h1>
-
-            <p className="mx-auto mt-8 max-w-[1250px] text-[clamp(24px,4.5vw,58px)] font-bold leading-[1.7] text-[#f5f5f6]">
-              ابحث بكلمات مفتاحية أو بصورة المنتج،
-              <span className="relative inline-block">
-                وشاهد إعلانات المنافسين.
-                <span className="absolute -bottom-1 left-0 h-[6px] w-full -rotate-1 rounded-full bg-[#12b9e9]"></span>
-              </span>
-            </p>
-
-          </div>
-        </section>
+        <span className="mb-[18px] inline-flex items-center gap-1.5 rounded-lg border border-[#ffd2c5] bg-white px-[13px] py-[5px] text-[12.5px] font-semibold tracking-[0.2px] text-accentDark before:h-[7px] before:w-[7px] before:flex-none before:rounded-full before:bg-accent before:content-['']">استعلام مباشر من مكتبة إعلانات ميتا · تيك توك</span>
+        <h1 className="mb-3 mt-0 text-[clamp(24px,4vw,34px)] font-extrabold leading-[1.5] tracking-[-0.4px]">اعرف ما يعلن عنه المنافسون في الجزائر <b className="text-accent">قبل أن تصرف دينارًا</b> على الإعلانات</h1>
+        <p className="mx-auto mb-7 mt-0 max-w-[600px] text-[15.5px] font-normal leading-[1.9] text-muted">ابحث بكلمات مفتاحية أو بصورة المنتج، وشاهد إعلانات ميتا وفيديوهات تيك توك المرتبطة به في مكان واحد.</p>
 
         {!showWall && (
           <>
