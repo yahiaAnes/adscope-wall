@@ -15,7 +15,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'role', 'password', 'locale', 'last_login_at'];
+    protected $fillable = ['name', 'email', 'role', 'password', 'locale', 'last_login_at', 'google_id'];
 
     protected $hidden = ['password', 'remember_token'];
 

@@ -18,6 +18,20 @@ export function AuthProvider({ children }) {
     return () => { alive = false; };
   }, []);
 
+  // Returning from Google OAuth: reload the user once the session cookie is set.
+  useEffect(() => {
+    const oauth = new URLSearchParams(window.location.search).get('oauth');
+    if (oauth === 'success' || oauth === 'error') {
+      http.get('/api/me')
+        .then((r) => setUser(r.data.user))
+        .catch(() => {});
+      // Remove the ?oauth=... marker so a reload doesn't re-trigger.
+      const url = new URL(window.location.href);
+      url.searchParams.delete('oauth');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    }
+  }, []);
+
   const login = useCallback(async (payload) => {
     const r = await http.post('/api/login', payload);
     setUser(r.data.user);
@@ -32,8 +46,8 @@ export function AuthProvider({ children }) {
     try { await http.post('/api/logout'); } finally { setUser(null); }
   }, []);
 
-  const resendVerification = useCallback(async () => {
-    await http.post('/api/email/verify/resend');
+  const resendVerification = useCallback(async (email) => {
+    await http.post('/api/email/verify/resend', { email });
   }, []);
 
   const forgotPassword = useCallback(async (email) => {
@@ -44,10 +58,17 @@ export function AuthProvider({ children }) {
     await http.post('/api/password/reset', payload);
   }, []);
 
+  // Re-fetch the current user (e.g. after the Google OAuth redirect back to the SPA).
+  const refresh = useCallback(async () => {
+    const r = await http.get('/api/me');
+    setUser(r.data.user);
+    return r.data.user;
+  }, []);
+
   const value = useMemo(() => ({
-    user, loading, login, register, logout,
+    user, loading, login, register, logout, refresh,
     resendVerification, forgotPassword, resetPassword,
-  }), [user, loading, login, register, logout, resendVerification, forgotPassword, resetPassword]);
+  }), [user, loading, login, register, logout, refresh, resendVerification, forgotPassword, resetPassword]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

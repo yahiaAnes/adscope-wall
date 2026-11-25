@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { errMsg, fieldErrors } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
+import GoogleButton from '../components/GoogleButton';
 import Logo from '../components/Logo';
 import { goButton } from '../lib/ui';
 
@@ -33,7 +34,9 @@ export function Login() {
   const loc = useLocation();
   const [f, setF] = useState({ email: '', password: '', remember: true });
   const [errs, setErrs] = useState({});
-  const [top, setTop] = useState('');
+  const [top, setTop] = useState(() => (new URLSearchParams(loc.search).get('oauth') === 'error'
+    ? 'تعذّر تسجيل الدخول باستخدام Google. حاول مرة أخرى.'
+    : ''));
   const [busy, setBusy] = useState(false);
 
   const submit = async (e) => {
@@ -54,6 +57,7 @@ export function Login() {
       foot={<>ليس لديك حساب؟ <Link to="/register">أنشئ حسابًا مجانيًا</Link></>}>
       <form onSubmit={submit} noValidate>
         {top && <div className="mb-3.5 rounded-[10px] bg-[#f6dcda] px-3 py-2.5 text-sm font-semibold text-[#a02c25]">{top}</div>}
+        <GoogleButton redirect={loc.state?.from || '/app'} />
         <Field label="البريد الإلكتروني" type="email" dir="ltr" autoComplete="email" value={f.email} error={errs.email}
           onChange={(e) => setF({ ...f, email: e.target.value })} />
         <Field label="كلمة المرور" type="password" dir="ltr" autoComplete="current-password" value={f.password} error={errs.password}
@@ -94,6 +98,7 @@ export function Register() {
       foot={<>لديك حساب؟ <Link to="/login">سجّل الدخول</Link></>}>
       <form onSubmit={submit} noValidate>
         {top && <div className="mb-3.5 rounded-[10px] bg-[#f6dcda] px-3 py-2.5 text-sm font-semibold text-[#a02c25]">{top}</div>}
+        <GoogleButton redirect="/app" label="إنشاء الحساب باستخدام Google" />
         <Field label="الاسم" autoComplete="name" value={f.name} error={errs.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
         <Field label="البريد الإلكتروني" type="email" dir="ltr" autoComplete="email" value={f.email} error={errs.email}
           onChange={(e) => setF({ ...f, email: e.target.value })} />
