@@ -65,10 +65,12 @@ class AuthController extends Controller
 
     // ---- Email verification -------------------------------------------------
 
-    public function verify(Request $request): JsonResponse
+    public function verify(Request $request)
     {
         if (! $request->hasValidSignature()) {
-            return response()->json(['message' => 'رابط التحقق غير صالح أو منتهي الصلاحية.'], 403);
+            return redirect(
+                config('app.frontend_url') . '/email-verified?status=invalid'
+            );
         }
 
         $user = User::findOrFail($request->route('id'));
@@ -77,7 +79,9 @@ class AuthController extends Controller
             $user->markEmailAsVerified();
         }
 
-        return response()->json(['message' => 'تم التحقق من بريدك الإلكتروني بنجاح.']);
+        return redirect(
+            config('app.frontend_url') . '/email-verified?status=success'
+        );
     }
 
     public function resend(Request $request): JsonResponse
