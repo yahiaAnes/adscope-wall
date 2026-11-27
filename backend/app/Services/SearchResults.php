@@ -7,6 +7,7 @@ use App\Http\Resources\TikTokVideoResource;
 use App\Models\Ad;
 use App\Models\Search;
 use App\Models\TikTokVideo;
+use App\Services\Apify\ApifyUsageRecorder;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -16,6 +17,10 @@ use Illuminate\Support\Facades\DB;
 class SearchResults
 {
     private const PAGE = 200;
+
+    public function __construct(private ApifyUsageRecorder $usage)
+    {
+    }
 
     public function payload(Search $search, int $adsAfter = 0, int $videosAfter = 0): array
     {
@@ -45,6 +50,7 @@ class SearchResults
             'ads_count' => $search->ads_count,
             'videos_count' => $search->videos_count,
             'progress' => $progress,
+            'cost' => $this->usage->searchSummary($search),
             'error' => $search->error_message,
             'steps' => $steps->map(fn ($s) => [
                 'id' => $s->id, 'source' => $s->source, 'keyword' => $s->keyword,

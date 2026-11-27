@@ -39,6 +39,28 @@ return [
         'language' => env('OPENROUTER_KEYWORD_LANG', 'fr'),
     ],
 
+    // أسعار Apify لكل حدث (USD). القيم هنا تخصّ خطة FREE على Apify؛
+    // عدّلها إن غيّرت الخطة. المفتاح يجب أن يطابق eventTitle في تسعير الـ Actor
+    // (نرى الأسعار الحقيقية عبر GET /actor-runs/{id} -> usageTotalUsd).
+    'pricing' => [
+        'currency' => 'USD',
+        'actors' => [
+            'meta' => [
+                'label' => 'Facebook Ads Library',
+                'events' => [
+                    'Actor Start' => 0.0075,
+                    'Result' => 0.00075,
+                ],
+            ],
+            'tiktok' => [
+                'label' => 'TikTok Search',
+                'events' => [
+                    'result' => 0.00025,
+                ],
+            ],
+        ],
+    ],
+
     'limits' => [
         'user' => ['max_keywords' => 10, 'ads_per_keyword' => 30, 'videos_per_keyword' => 12],
         'trial' => ['max_keywords' => 3, 'ads_per_keyword' => 10, 'videos_per_keyword' => 6],

@@ -17,6 +17,9 @@ async function ensureCsrf(force = false) {
 }
 
 http.interceptors.request.use(async (cfg) => {
+  // لا نضع Origin يدويًا: المتصفح يعتبره header محميًا (unsafe header) ويرفضه،
+  // ويضيفه هو نفسه تلقائيًا في كل طلب. وجود الـ SPA والـ API على نفس المنشأ
+  // (بروكسي Vite/Nginx) يجعله يرسل Origin، فتعتبره Sanctum "stateful".
   if ((cfg.method || 'get').toLowerCase() !== 'get') await ensureCsrf();
   return cfg;
 });

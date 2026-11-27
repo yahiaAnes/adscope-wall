@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { adsToCsv, downloadFile } from '../lib/format';
 import { Advertisers, AdsTable, Wall } from './AdViews';
 import AdDrawer from './AdDrawer';
+import ApifyCost from './ApifyCost';
 import { TikTokGrid, TikTokModal } from './TikTok';
 import { bar, emptyBox, emptyTitle, ghostButton } from '../lib/ui';
 
@@ -11,8 +12,9 @@ const viewButton = (on) => 'cursor-pointer rounded-md px-3.5 py-[7px] text-[13.5
 /**
  * منطقة النتائج: 4 عروض (جدار / جدول / معلنون / تيك توك) + بحث وفلاتر محلية + تصدير.
  * البيانات تصل حيّة من الخادم أثناء الجلب، والفلاتر هنا تعمل على ما وصل فقط.
+ * تكلفة Apify (search.cost) تُعرض كرقم صغير في الشريط وبانٍ تفصيلي فوق النتائج.
  */
-export default function Results({ ads, videos, search, busy, trial, onClearKeywords, keywordCount, canExport = true }) {
+export default function Results({ ads, videos, search, busy, trial, onClearKeywords, keywordCount, canExport = true, showCost = true }) {
   const [view, setView] = useState('wall');
   const [q, setQ] = useState('');
   const [fKind, setFKind] = useState('');
@@ -49,6 +51,7 @@ export default function Results({ ads, videos, search, busy, trial, onClearKeywo
 
   const hasAny = ads.length > 0 || videos.length > 0;
   const isTik = view === 'tiktok';
+  const cost = showCost ? search?.cost : null;
   const adsWanted = !search || (search.sources || []).includes('ads');
   const tikWanted = !search || (search.sources || []).includes('tiktok');
 
@@ -127,6 +130,7 @@ export default function Results({ ads, videos, search, busy, trial, onClearKeywo
         <span className="text-[13px] text-muted">
           {hasAny ? `${isTik ? shownVideos.length : shownAds.length} / ${isTik ? videos.length : ads.length} ${isTik ? 'فيديو' : 'إعلان'}` : ''}
         </span>
+        {cost ? <ApifyCost cost={cost} compact /> : null}
         {adv && !isTik && <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#ffe3db] py-1 pe-1.5 ps-3 text-[13px] font-bold text-accentDark">🏪 {adv.name} <button className="h-[18px] w-[18px] cursor-pointer rounded-full p-0 text-[11px] font-extrabold text-accentDark" onClick={() => setAdv(null)}>✕</button></span>}
         <span className="flex-1" />
         {canExport && !isTik && ads.length > 0 && (
@@ -136,6 +140,8 @@ export default function Results({ ads, videos, search, busy, trial, onClearKeywo
           </>
         )}
       </div>
+
+      <ApifyCost cost={cost} />
 
       <div>{body}</div>
 

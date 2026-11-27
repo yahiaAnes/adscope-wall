@@ -7,11 +7,13 @@ use Closure;
 /** مصدر فيديوهات تيك توك الحقيقي عبر Apify. */
 final class TikTokSource implements TikTokSourceInterface
 {
+    public const COST_ACTOR = 'tiktok';
+
     public function __construct(private ApifyClient $apify)
     {
     }
 
-    public function fetch(string $keyword, array $filters, Closure $onItems, Closure $onProgress, Closure $shouldCancel): int
+    public function fetch(string $keyword, array $filters, Closure $onItems, Closure $onProgress, Closure $shouldCancel): ApifyRunResult
     {
         $max = (int) ($filters['max_videos'] ?? 12);
 

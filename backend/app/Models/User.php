@@ -50,6 +50,11 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
         return $this->hasMany(Search::class);
     }
 
+    public function apifyUsage(): HasMany
+    {
+        return $this->hasMany(ApifyUsageEvent::class);
+    }
+
     public function toApi(): array
     {
         return ['id' => $this->id, 'name' => $this->name, 'email' => $this->email, 'email_verified_at' => $this->email_verified_at];

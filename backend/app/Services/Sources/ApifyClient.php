@@ -100,7 +100,7 @@ final class ApifyClient
         Closure $onProgress,
         Closure $shouldCancel,
         int $expected = 0,
-    ): int {
+    ): ApifyRunResult {
         $onProgress(3, 0);
         $run = $this->startRun($actor, $input);
         $runId = $run['id'] ?? null;
@@ -119,7 +119,7 @@ final class ApifyClient
         for ($i = 0; $i < $max; $i++) {
             if ($shouldCancel()) {
                 $this->abort($runId);
-                throw new SearchCancelledException();
+                throw $this->cancelException($actor, $run, $this->finalRun($run, $runId, $fetched));
             }
             sleep($poll);
 
@@ -156,10 +156,46 @@ final class ApifyClient
         $fetched += $this->drain($datasetId, $fetched, $onItems);
         $onProgress(100, $fetched);
 
+        $final = $this->finalRun($run, $runId, $fetched);
+
         if ($status !== 'SUCCEEDED') {
-            throw new SourceException("انتهى التشغيل بحالة {$status} (استُلم {$fetched} عنصر).");
+            throw $this->failedException("انتهى التشغيل بحالة {$status} (استُلم {$fetched} عنصر).", $final);
         }
 
-        return $fetched;
+        return new ApifyRunResult($fetched, $final);
+    }
+
+    /**
+     * بعد انتهاء التشغيل نعيد جلب بياناته لقراءة usage و usageTotalUsd (التكلفة الحقيقية).
+     * أفضل جهد: أي فشل هنا يعني رجوعنا لبيانات البدء بلا تكلفة.
+     */
+    private function finalRun(array $startRun, string $runId, int $fetched): array
+    {
+        try {
+            $run = $this->runStatus($runId);
+            if ($run) {
+                return $run;
+            }
+        } catch (\Throwable) {
+            // best effort
+        }
+
+        return $startRun;
+    }
+
+    private function cancelException(string $actor, array $startRun, array $run): SearchCancelledException
+    {
+        $e = new SearchCancelledException();
+        $e->apifyRun = $run + ['id' => $startRun['id'] ?? null, 'defaultDatasetId' => $startRun['defaultDatasetId'] ?? null];
+
+        return $e;
+    }
+
+    private function failedException(string $message, array $run): SourceException
+    {
+        $e = new SourceException($message);
+        $e->apifyRun = $run;
+
+        return $e;
     }
 }

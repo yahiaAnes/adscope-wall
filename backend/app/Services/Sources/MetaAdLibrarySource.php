@@ -7,11 +7,13 @@ use Closure;
 /** مصدر إعلانات ميتا الحقيقي عبر Apify (مكتبة إعلانات فيسبوك، الجزائر). */
 final class MetaAdLibrarySource implements AdSourceInterface
 {
+    public const COST_ACTOR = 'meta';
+
     public function __construct(private ApifyClient $apify)
     {
     }
 
-    public function fetch(string $keyword, array $filters, Closure $onItems, Closure $onProgress, Closure $shouldCancel): int
+    public function fetch(string $keyword, array $filters, Closure $onItems, Closure $onProgress, Closure $shouldCancel): ApifyRunResult
     {
         $max = (int) ($filters['max_items'] ?? 30);
 

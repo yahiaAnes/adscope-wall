@@ -14,10 +14,10 @@ interface AdSourceInterface
      * @param  Closure(array<int,array>): void  $onItems  يُستدعى بدفعات من الإعلانات المطبَّعة (MetaAdNormalizer)
      * @param  Closure(int,int): void  $onProgress  (نسبة 0-100، عدد المستلم)
      * @param  Closure(): bool  $shouldCancel
-     * @return int مجموع ما استُلم
+     * @return int|ApifyRunResult مجموع ما استُلم (والمصادر الحقيقية ترجع تفاصيل التشغيل لحساب التكلفة)
      *
      * @throws SourceException
      * @throws SearchCancelledException
      */
-    public function fetch(string $keyword, array $filters, Closure $onItems, Closure $onProgress, Closure $shouldCancel): int;
+    public function fetch(string $keyword, array $filters, Closure $onItems, Closure $onProgress, Closure $shouldCancel): int|ApifyRunResult;
 }

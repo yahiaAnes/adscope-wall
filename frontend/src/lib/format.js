@@ -19,6 +19,15 @@ export function fmtTime(s) {
   return m ? `${m}د ${s % 60}ث` : `${s}ث`;
 }
 
+/** سعر بالدولار بدقّة كافية للمبالغ الصغيرة (0.00075 دولار مثلًا). */
+export function fmtUsd(v) {
+  const n = Number(v);
+  if (!isFinite(n)) return '$0';
+  if (n === 0) return '$0';
+  if (n < 0.01) return '$' + n.toFixed(5).replace(/0+$/, '').replace(/\.$/, '');
+  return '$' + n.toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+}
+
 /** يفصل النص إلى كلمات (سطر جديد / فاصلة / فاصلة منقوطة / فاصلة عربية). */
 export function splitKeywords(text) {
   return String(text || '').split(/[\n,;،]+/).map((s) => s.trim()).filter(Boolean);
@@ -44,5 +53,5 @@ export function adsToCsv(ads) {
     (a.media || []).map((m) => m.src).join('|'),
   ]);
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""').replace(/\n/g, ' ')}"`;
-  return '﻿' + [cols, ...rows].map((r) => r.map(q).join(',')).join('\n');
+  return '' + [cols, ...rows].map((r) => r.map(q).join(',')).join('\n');
 }

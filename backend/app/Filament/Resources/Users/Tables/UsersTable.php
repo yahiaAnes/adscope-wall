@@ -11,6 +11,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\DB;
 
 class UsersTable
 {
@@ -72,6 +73,30 @@ class UsersTable
                     ->placeholder('Never')
                     ->since()
                     ->sortable(),
+
+                TextColumn::make('apify_cost')
+                    ->label('Apify cost')
+                    ->state(fn ($record): string => '$'.number_format(
+                        (float) \App\Models\ApifyUsageEvent::where('user_id', $record->id)
+                            ->sum(DB::raw('COALESCE(actual_cost_usd, estimated_cost_usd)')), 4
+                    ))
+                    ->badge()
+                    ->color('warning')
+                    ->icon(Heroicon::OutlinedBanknotes)
+                    ->alignCenter()
+                    ->sortable(query: fn ($query, string $direction) => $query->orderBy(
+                        \App\Models\ApifyUsageEvent::selectRaw('sum(COALESCE(actual_cost_usd, estimated_cost_usd))')
+                            ->whereColumn('apify_usage_events.user_id', 'users.id'),
+                        $direction,
+                    )),
+
+                TextColumn::make('apify_usage_count')
+                    ->label('Actor runs')
+                    ->counts('apifyUsage')
+                    ->badge()
+                    ->color('gray')
+                    ->alignCenter()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('created_at')
                     ->label('Joined')

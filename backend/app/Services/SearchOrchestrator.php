@@ -6,9 +6,13 @@ use App\Models\Ad;
 use App\Models\Search;
 use App\Models\SearchStep;
 use App\Models\TikTokVideo;
+use App\Services\Apify\ApifyUsageRecorder;
 use App\Services\Sources\AdSourceInterface;
+use App\Services\Sources\ApifyRunResult;
+use App\Services\Sources\MetaAdLibrarySource;
 use App\Services\Sources\SearchCancelledException;
 use App\Services\Sources\SourceException;
+use App\Services\Sources\TikTokSource;
 use App\Services\Sources\TikTokSourceInterface;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -20,6 +24,7 @@ class SearchOrchestrator
         private AdSourceInterface $ads,
         private TikTokSourceInterface $tiktok,
         private TikTokOEmbed $oembed,
+        private ApifyUsageRecorder $usage,
     ) {
     }
 
@@ -43,16 +48,35 @@ class SearchOrchestrator
                 : $this->runVideos($search, $step);
 
             $step->update(['status' => 'completed', 'progress' => 100, 'items_count' => $count, 'finished_at' => now()]);
-        } catch (SearchCancelledException) {
+        } catch (SearchCancelledException $e) {
             $step->update(['status' => 'cancelled', 'finished_at' => now()]);
+            $this->recordUsage($search, $step, $e->apifyRun, (int) $step->items_count);
         } catch (SourceException $e) {
             $step->update(['status' => 'failed', 'error' => mb_substr($e->getMessage(), 0, 500), 'finished_at' => now()]);
+            $this->recordUsage($search, $step, $e->apifyRun, (int) $step->items_count);
         } catch (Throwable $e) {
             report($e);
             $step->update(['status' => 'failed', 'error' => 'حدث خطأ غير متوقع أثناء الجلب.', 'finished_at' => now()]);
         }
 
         $search->refreshStatus();
+    }
+
+    /** تسجيل التكلفة عند فشل/إلغاء الخطوة: Apify تقاضي التكلفة على أي حال. */
+    private function recordUsage(Search $search, SearchStep $step, ?array $run, int $items): void
+    {
+        if (config('adscope.source') !== 'apify') {
+            return;
+        }
+
+        $this->usage->record(
+            $step->source === 'ads' ? MetaAdLibrarySource::COST_ACTOR : TikTokSource::COST_ACTOR,
+            $run,
+            $items,
+            $step->keyword,
+            $step,
+            $search,
+        );
     }
 
     private function progress(SearchStep $step): \Closure
@@ -69,7 +93,7 @@ class SearchOrchestrator
     {
         $stored = 0;
 
-        $this->ads->fetch(
+        $result = $this->ads->fetch(
             $step->keyword,
             $search->filters ?? [],
             function (array $items) use ($search, $step, &$stored) {
@@ -78,6 +102,8 @@ class SearchOrchestrator
             $this->progress($step),
             $this->cancelCheck($search),
         );
+
+        $this->recordUsageForResult($search, $step, $result, $stored);
 
         return $stored;
     }
@@ -107,7 +133,7 @@ class SearchOrchestrator
     {
         $stored = 0;
 
-        $this->tiktok->fetch(
+        $result = $this->tiktok->fetch(
             $step->keyword,
             $search->filters ?? [],
             function (array $items) use ($search, $step, &$stored) {
@@ -117,7 +143,29 @@ class SearchOrchestrator
             $this->cancelCheck($search),
         );
 
+        $this->recordUsageForResult($search, $step, $result, $stored);
+
         return $stored;
+    }
+
+    /** المصادر الحقيقية ترجع ApifyRunResult، والوهمية ترجع int فقط. */
+    private function recordUsageForResult(Search $search, SearchStep $step, int|ApifyRunResult $result, int $stored): void
+    {
+        if (config('adscope.source') !== 'apify') {
+            return;
+        }
+
+        $run = $result instanceof ApifyRunResult ? $result->run : null;
+        $count = $result instanceof ApifyRunResult ? $result->fetched : $result;
+
+        $this->usage->record(
+            $step->source === 'ads' ? MetaAdLibrarySource::COST_ACTOR : TikTokSource::COST_ACTOR,
+            $run,
+            (int) $count,
+            $step->keyword,
+            $step,
+            $search,
+        );
     }
 
     private function storeVideos(Search $search, string $keyword, array $items, int $rankOffset): int

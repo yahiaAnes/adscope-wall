@@ -33,6 +33,18 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request): JsonResponse
     {
+        // Sanctum يضيف الجلسة فقط للطلبات من نطاق الواجهة (Origin/Referer ضمن
+        // SANCTUM_STATEFUL_DOMAINS). بلا جلسة لا يمكن تسجيل الدخول بكوكي،
+        // فنرجع رسالة واضحة بدل استثناء "Session store not set on request".
+        if (! $request->hasSession()) {
+            $origin = $request->headers->get('origin') ?: $request->headers->get('referer') ?: 'غير معروف';
+
+            return response()->json([
+                'code' => 'SESSION_REQUIRED',
+                'message' => "تعذّر إنشاء جلسة: نطاق الواجهة ({$origin}) غير مسجّل في SANCTUM_STATEFUL_DOMAINS على الخادم.",
+            ], 419);
+        }
+
         $ok = Auth::guard('web')->attempt(
             $request->safe()->only(['email', 'password']),
             (bool) $request->boolean('remember'),
@@ -52,8 +64,11 @@ class AuthController extends Controller
     public function logout(Request $request): JsonResponse
     {
         Auth::guard('web')->logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+
+        if ($request->hasSession()) {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
 
         return response()->json(['ok' => true]);
     }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSearchRequest;
 use App\Models\Search;
 use App\Models\SearchImage;
+use App\Services\Apify\ApifyUsageRecorder;
 use App\Services\SearchResults;
 use App\Services\SearchService;
 use Illuminate\Http\JsonResponse;
@@ -13,13 +14,17 @@ use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
-    public function index(Request $request): JsonResponse
+    public function index(Request $request, ApifyUsageRecorder $usage): JsonResponse
     {
         $rows = Search::where('user_id', $request->user()->id)
             ->latest('id')->limit(20)
             ->get(['id', 'keywords', 'sources', 'status', 'ads_count', 'videos_count', 'created_at']);
 
-        return response()->json(['data' => $rows]);
+        // تكلفة Apify لكل بحث في السجل
+        $costs = $usage->costsForSearches($rows->pluck('id')->all());
+        $data = $rows->map(fn ($s) => $s->toArray() + ['cost_usd' => $costs[$s->id] ?? 0.0]);
+
+        return response()->json(['data' => $data, 'usage' => $usage->userSummary($request->user()->id)]);
     }
 
     public function store(StoreSearchRequest $request, SearchService $service, SearchResults $results): JsonResponse

@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\ConfigController;
 use App\Http\Controllers\Api\ImageController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\TrialController;
+use App\Http\Controllers\Api\UsageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/config', ConfigController::class);
@@ -40,6 +41,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
 
     Route::post('/image-keywords', [ImageController::class, 'keywords'])->middleware('throttle:20,1');
+
+    Route::get('/usage', UsageController::class);
 
     Route::get('/searches', [SearchController::class, 'index']);
     Route::post('/searches', [SearchController::class, 'store'])->middleware('throttle:20,1');
