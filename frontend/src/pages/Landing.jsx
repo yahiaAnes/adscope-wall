@@ -46,7 +46,7 @@ const STEPS = [
   {
     n: '01',
     title: 'أدخل المنتج',
-    desc: 'اكتب اسم المنتج أو ارفع صورته.',
+    desc: 'اكتب اسم المنتج. الوصف ديالو أو ارفع صورته.',
     icon: '⌕',
   },
   {
@@ -64,7 +64,7 @@ const STEPS = [
 ];
 
 const FAQS = [
-  ['ما هي EcomTools Arab؟',
+  ['ما هي AdScope؟',
     'منصة تساعد أصحاب المتاجر والمسوقين في الجزائر على البحث عن المنتجات واستكشاف إعلانات ميتا وفيديوهات تيك توك المرتبطة بها.'],
   ['هل يمكن البحث بصورة المنتج؟',
     'نعم، يمكنك رفع صورة المنتج للمساعدة في استخراج كلمات مفتاحية مناسبة للبحث.'],
@@ -479,7 +479,7 @@ export default function Landing() {
 
             <div className="float-delayed absolute -bottom-8 -left-4 z-20 rotate-[7deg] rounded-xl border-2 border-[#20221F] bg-white px-4 py-3 shadow-[3px_4px_0_#20221F]">
               <div className="text-[9px] font-bold text-[#888]">SEARCH SMARTER</div>
-              <div className="text-sm font-black">مش مجرد بحث 🔥</div>
+              <div className="text-sm font-black">ليس مجرد بحث 🔥</div>
             </div>
 
             <div className="wiggle absolute -left-7 top-1/2 z-20 hidden h-14 w-14 items-center justify-center rounded-full border-2 border-[#20221F] bg-[#32B9D7] text-2xl font-black lg:flex">
@@ -494,7 +494,7 @@ export default function Landing() {
             <div className="rounded-[20px] border-2 border-[#20221F] bg-white p-4 shadow-[8px_8px_0_#20221F] sm:p-7">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="text-lg font-black">يلا نبدأ البحث؟</div>
+                  <div className="text-lg font-black">هيا نبداو البحث؟</div>
                   <div className="mt-1 text-xs text-[#88847B]">
                     اكتب كلمة أو ارفع صورة. الباقي علينا.
                   </div>
@@ -654,7 +654,7 @@ export default function Landing() {
 
                   <div className="mb-10 text-xs font-black tracking-widest">A BETTER WAY TO RESEARCH</div>
                   <h3 className="mb-6 text-4xl font-black leading-[1.6] sm:text-5xl">
-                    مش كل منتج عليه إعلان يستحق فلوسك.
+                    ميش كل منتج عليه إعلان يستاهل دراهمك.
                   </h3>
                   <p className="max-w-[420px] text-sm font-medium leading-8 text-[#28434A]">
                     اجمع المؤشرات، افهم طريقة المنافسين في التسويق،
@@ -795,7 +795,7 @@ export default function Landing() {
                     href="#trialbox"
                     className="inline-flex items-center gap-3 rounded-xl border-2 border-[#20221F] bg-[#20221F] px-8 py-4 text-sm font-black text-white no-underline shadow-[4px_4px_0_white] transition hover:-translate-y-1"
                   >
-                    يلا نبدأ البحث
+                    هيا نبداو البحث
                     <span className="text-[#FBB430]">←</span>
                   </a>
                 </div>
@@ -823,7 +823,7 @@ export default function Landing() {
             </div>
 
             <div className="mx-auto mt-8 max-w-[1200px] border-t border-[#20221F]/15 pt-6 text-center text-[11px] leading-7 text-[#89857C]">
-              © {new Date().getFullYear()} EcomTools Arab. جميع الحقوق محفوظة.
+              © {new Date().getFullYear()} AdScope. جميع الحقوق محفوظة.
               <br />
               وجود إعلان نشط أو استمراره لفترة طويلة لا يعني بالضرورة أن المنتج مربح أو أن الإعلان يحقق مبيعات.
               المنصة تساعدك على اكتشاف الفرص وجمع المؤشرات.
