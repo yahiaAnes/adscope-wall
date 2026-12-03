@@ -559,7 +559,7 @@ export default function Landing() {
         </main>
       )}
 
-      {!showResults && !showWall && (
+      {!showWall && (
         <>
           {/* MOVING STRIP */}
           <div className="overflow-hidden border-y-2 border-[#20221F] bg-[#FBB430] py-4">
