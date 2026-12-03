@@ -19,7 +19,7 @@ const FEATURES = [
     tag: '01 / META ADS',
     color: 'orange',
     description:
-      'ادخل إلى عالم إعلانات فيسبوك وإنستغرام. اكتشف النصوص الإعلانية، المعلنين، تاريخ البداية والحالة.',
+      'ابحث عن إعلانات المنتجات على Facebook وInstagram، واطّلع على المواد الإعلانية والرسائل التي يستخدمها المنافسون.',
     detail: 'Facebook + Instagram',
   },
   {
@@ -28,7 +28,7 @@ const FEATURES = [
     tag: '02 / TIKTOK',
     color: 'blue',
     description:
-      'اكتشف فيديوهات مرتبطة بمنتجاتك. شاهد كيف يقدم الآخرون منتجاتهم واستلهم أفكاراً لإعلاناتك.',
+      'وسّع بحثك خارج Meta. اكتشف فيديوهات TikTok المرتبطة بمنتجك، وشاهد أساليب العرض والأفكار الإبداعية المستخدمة.',
     detail: 'Video inspiration',
   },
   {
@@ -37,7 +37,7 @@ const FEATURES = [
     tag: '03 / SMART SEARCH',
     color: 'green',
     description:
-      'اكتب بالعربية أو الفرنسية أو الإنجليزية، أو ارفع صورة منتجك للعثور على كلمات بحث مناسبة.',
+      'ابدأ بكلمة مفتاحية أو ارفع صورة المنتج لمساعدتك على الوصول إلى كلمات بحث مناسبة، ثم استكشف النتائج في مكان واحد.',
     detail: 'Keywords + image search',
   },
 ];
@@ -46,26 +46,26 @@ const STEPS = [
   {
     n: '01',
     title: 'أدخل المنتج',
-    desc: 'اكتب اسم المنتج. الوصف ديالو أو ارفع صورته.',
+    desc: 'اكتب اسم المنتج أو كلمة تصفه، أو ارفع صورة المنتج لبدء البحث.',
     icon: '⌕',
   },
   {
     n: '02',
     title: 'استكشف النتائج',
-    desc: 'شاهد الإعلانات والفيديوهات المرتبطة به.',
+    desc: 'استكشف إعلانات Meta وفيديوهات TikTok المرتبطة ببحثك في مساحة واحدة.',
     icon: '◈',
   },
   {
     n: '03',
     title: 'حلّل واستلهم',
-    desc: 'اجمع الأفكار والمؤشرات قبل إطلاق حملتك.',
+    desc: 'قارن أساليب العرض والرسائل الإعلانية، واستلهم زوايا جديدة قبل أن تنفق على حملتك.',
     icon: '↗',
   },
 ];
 
 const FAQS = [
   ['ما هي AdScope؟',
-    'منصة تساعد أصحاب المتاجر والمسوقين في الجزائر على البحث عن المنتجات واستكشاف إعلانات ميتا وفيديوهات تيك توك المرتبطة بها.'],
+    'AdScope مساحة بحث للمسوقين وأصحاب المتاجر تساعدهم على استكشاف إعلانات Facebook وInstagram وفيديوهات TikTok المرتبطة بالمنتجات، والانتقال من البحث المتفرق إلى دراسة أكثر تنظيمًا للمنافسة.'],
   ['هل يمكن البحث بصورة المنتج؟',
     'نعم، يمكنك رفع صورة المنتج للمساعدة في استخراج كلمات مفتاحية مناسبة للبحث.'],
   ['هل يمكنني التجربة دون حساب؟',
@@ -73,7 +73,11 @@ const FAQS = [
   ['هل الإعلان النشط يعني أن المنتج مربح؟',
     'لا. نشاط الإعلان أو استمراره لا يثبت وجود مبيعات أو أرباح. استخدم هذه البيانات كمؤشرات بحثية فقط.'],
   ['ما المنصات التي تدعمها الخدمة؟',
-    'تتيح المنصة استكشاف إعلانات فيسبوك وإنستغرام من مكتبة إعلانات ميتا، بالإضافة إلى فيديوهات تيك توك المرتبطة بكلمات البحث.'],
+    'تتيح AdScope البحث في إعلانات Facebook وInstagram عبر مكتبة إعلانات Meta، إضافة إلى استخراج فيديوهات TikTok المرتبطة ببحثك.'],
+  ['لماذا أدفع مقابل AdScope ومكتبة إعلانات Meta مجانية؟',
+    'مكتبة إعلانات Meta أداة مجانية ومفيدة للاطلاع على إعلانات Meta. AdScope لا يبيع لك الوصول إلى المكتبة ولا يدّعي امتلاك بيانات حصرية منها؛ بل يجمع لك البحث عن إعلانات Meta وفيديوهات TikTok في مساحة واحدة، ويدعم البحث بصورة المنتج، لتقضي وقتًا أقل في التنقل بين المصادر ووقتًا أكثر في دراسة المنافسين.'],
+  ['هل AdScope يضمن أن المنتج رابح؟',
+    'لا. AdScope أداة بحث ومراقبة للمؤشرات، وليس أداة للتنبؤ بالمبيعات أو ضمان الأرباح. القرار النهائي يحتاج إلى اختبار المنتج ودراسة تكاليفه وسوقه.'],
 ];
 
 function Reveal({ children, className = '', delay = 0 }) {
@@ -150,7 +154,7 @@ export default function Landing() {
   const [kws, setKws] = useState([]);
   const [imageId, setImageId] = useState(null);
   const [ready, setReady] = useState(false);
-  const [dockHidden, setDockHidden] = useState(false);
+  const [dockHidden, setDockHidden] = useState(true);
 
   const wallRef = useRef(null);
 
@@ -162,6 +166,8 @@ export default function Landing() {
         if (!alive) return;
 
         if (data.used && data.search_id) {
+          // بحث سابق يُعاد عرضه فقط: لا نُظهر الشريط السفلي إلا إذا كان ما زال يعمل.
+          setDockHidden(true);
           session.load(data.search_id);
         } else if (data.used) {
           setTrialUsed(true);
@@ -177,6 +183,7 @@ export default function Landing() {
   }, []);
 
   useEffect(() => {
+    if (!search?.id) return;
     setDockHidden(false);
   }, [search?.id]);
 
@@ -205,6 +212,8 @@ export default function Landing() {
       sources: ['ads', 'tiktok'],
       image_id: imageId,
     });
+
+    setDockHidden(false);
   };
 
   const showResults = !!search || ads.length > 0 || videos.length > 0;
@@ -320,7 +329,8 @@ export default function Landing() {
           <Logo />
 
           <nav className="hidden flex-1 items-center justify-center gap-8 text-sm font-bold text-[#77746D] lg:flex">
-            <a href="#features" className="transition hover:text-[#D18A0B]">اكتشف المنصة</a>
+            <a href="#features" className="transition hover:text-[#D18A0B]">المميزات</a>
+            <a href="#difference" className="transition hover:text-[#D18A0B]">لماذا AdScope؟</a>
             <a href="#how" className="transition hover:text-[#D18A0B]">كيف تعمل؟</a>
             <a href="#faq" className="transition hover:text-[#D18A0B]">الأسئلة الشائعة</a>
           </nav>
@@ -353,21 +363,19 @@ export default function Landing() {
           <div className="relative z-10 text-right" dir="rtl">
             <div className="mb-8 inline-flex rotate-[-1deg] items-center gap-2 border-2 border-[#20221F] bg-white px-4 py-2 text-xs font-black shadow-[3px_3px_0_#20221F]">
               <span className="h-2 w-2 rounded-full bg-[#FBB430]" />
-              مساحة بحثك عن المنتجات الرابحة
+ابحث عن المنافسة قبل أن تنفق على الإعلانات
             </div>
 
             <h1 className="mb-7 text-[38px] font-black leading-[1.65] tracking-[-1.5px] sm:text-5xl lg:text-[61px] lg:leading-[1.55]">
-              اعرف ما يعلن عنه المنافسون في الجزائر{" "}
+اكتشف كيف يسوّق
               <span className="relative inline-block -rotate-[1.5deg] rounded-xl bg-[#FBB430] px-3 pb-1 text-[#14161C] shadow-[0_6px_0_rgba(0,0,0,0.25)]">
-                قبل أن تصرف دينارًا
+                   المنافسون
               </span>{" "}
-              على الإعلانات
+             منتجاتهم قبل أن تبدأ إعلاناتك.
             </h1>
 
             <p className="mb-8 max-w-[620px] text-base leading-9 text-[#6F6D66] sm:text-lg">
-              لا تدخل السوق وأنت مغمض العينين. ابحث عن المنتجات، اكتشف
-              إعلانات المنافسين، وشاهد أفكار الفيديوهات التي يمكنك
-              الاستلهام منها.
+              ابحث عن إعلانات Facebook وInstagram وفيديوهات TikTok من مكان واحد. ابدأ بكلمة أو بصورة منتجك، واكتشف كيف يعرض المنافسون منتجاتهم وما الرسائل والزوايا التي يستخدمونها — بدل التنقل بين مصادر متعددة والبحث يدويًا في كل مرة.
             </p>
 
             <div className="mb-9 flex flex-wrap items-center gap-4">
@@ -548,14 +556,22 @@ export default function Landing() {
           {locked && search && ['completed', 'failed', 'cancelled'].includes(search.status) && (
             <SignupBanner />
           )}
-          <Results
-            ads={ads}
-            videos={videos}
-            search={search}
-            busy={busy}
-            trial
-            canExport={false}
-          />
+          {locked ? (
+            <div className="mb-6 rounded-xl border-2 border-[#20221F] bg-[#F5F1E8] px-4 py-3 text-sm font-bold text-[#20221F]">
+              <span className="text-[#D18A0B]">🔒</span>{" "}
+              لقد استهلكت تجربة البحث المجانية. سجّل للمتابعة
+            </div>
+          ) : (
+            <Results
+              ads={ads}
+              videos={videos}
+              search={search}
+              busy={busy}
+              trial
+              canExport={false}
+            />
+          )}
+          
         </main>
       )}
 
@@ -583,8 +599,8 @@ export default function Landing() {
               <Reveal>
                 <SectionIntro
                   eyebrow="THE TOOLBOX / 01"
-                  title={<>ثلاث أدوات. <span className="text-[#D99518]">رؤية أوضح للسوق.</span></>}
-                  description="كل شيء تحتاجه للبحث عن المنتجات واستكشاف المنافسة، بدون التنقل بين عشرات المواقع."
+                  title={<>ليس مجرد مكتبة إعلانات. <span className="text-[#D99518]">مساحة بحث للمنافسة.</span></>}
+                  description="اجمع استكشاف إعلانات Meta وفيديوهات TikTok والبحث بصورة المنتج في سير عمل واحد يساعدك على دراسة السوق بتركيز أكبر."
                 />
               </Reveal>
 
@@ -610,6 +626,66 @@ export default function Landing() {
                   </Reveal>
                 ))}
               </div>
+            </div>
+          </section>
+
+          {/* WHY ADSCOPE / META LIBRARY COMPARISON */}
+          <section id="difference" className="scroll-mt-24 bg-[#20221F] px-5 py-24 text-[#F5F1E8] sm:px-8">
+            <div className="mx-auto max-w-[1150px]">
+              <Reveal>
+                <div className="mb-12 max-w-[720px]" dir="rtl">
+                  <div className="mb-5 flex items-center gap-3">
+                    <span className="h-[2px] w-9 bg-[#FBB430]" />
+                    <span className="text-xs font-black tracking-[1.5px] text-[#FBB430]">THE REAL DIFFERENCE</span>
+                  </div>
+                  <h2 className="mb-5 text-3xl font-black leading-[1.6] sm:text-5xl">
+                    مكتبة Meta مجانية. <span className="text-[#FBB430]">فلماذا AdScope؟</span>
+                  </h2>
+                  <p className="max-w-[650px] text-sm leading-8 text-white/65 sm:text-base">
+                    سؤال منطقي. إذا كان هدفك مشاهدة إعلان واحد على Facebook أو Instagram، فمكتبة Meta المجانية قد تكفيك. أما إذا كنت تبحث عن طريقة تجمع بها أبحاث المنافسين عبر أكثر من منصة وتبدأ البحث حتى من صورة المنتج، فهنا يأتي دور AdScope.
+                  </p>
+                </div>
+              </Reveal>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <Reveal>
+                  <div className="h-full rounded-2xl border border-white/15 bg-white/[0.04] p-6 sm:p-8" dir="rtl">
+                    <div className="mb-6 flex items-center justify-between">
+                      <span className="text-xs font-black tracking-wider text-white/55">META AD LIBRARY</span>
+                      <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white/70">مجانية</span>
+                    </div>
+                    <h3 className="mb-5 text-2xl font-black">ممتازة لاستكشاف إعلانات Meta</h3>
+                    <ul className="space-y-4 text-sm leading-7 text-white/65">
+                      <li>✓ البحث في إعلانات Facebook وInstagram</li>
+                      <li>✓ الاطلاع على تفاصيل الإعلانات المتاحة في المكتبة</li>
+                      <li>✓ خيار مناسب عندما تحتاج البحث داخل Meta فقط</li>
+                    </ul>
+                    <p className="mt-8 border-t border-white/10 pt-5 text-xs leading-7 text-white/45">لسنا بديلًا عن مكتبة Meta ولا ندّعي أن الوصول إليها يحتاج إلى اشتراك.</p>
+                  </div>
+                </Reveal>
+                <Reveal delay={120}>
+                  <div className="relative h-full rounded-2xl border-2 border-[#FBB430] bg-[#F5F1E8] p-6 text-[#20221F] shadow-[7px_7px_0_#FBB430] sm:p-8" dir="rtl">
+                    <div className="mb-6 flex items-center justify-between">
+                      <span className="text-xs font-black tracking-wider text-[#A16D12]">ADSCOPE</span>
+                      <span className="rounded-full bg-[#FBB430] px-3 py-1 text-xs font-black">بحث متعدد المصادر</span>
+                    </div>
+                    <h3 className="mb-5 text-2xl font-black">مصمم لدراسة المنافسة</h3>
+                    <ul className="space-y-4 text-sm leading-7 text-[#55534D]">
+                      <li>✓ استكشف إعلانات Meta وفيديوهات TikTok في مكان واحد</li>
+                      <li>✓ ابدأ البحث بكلمات مفتاحية أو بصورة المنتج</li>
+                      <li>✓ شاهد الإعلانات والفيديوهات المرتبطة ببحثك ضمن مساحة بحث واحدة</li>
+                      <li>✓ انتقل من مجرد مشاهدة إعلان إلى جمع مؤشرات وأفكار لدراسة السوق</li>
+                    </ul>
+                    <p className="mt-8 border-t border-black/10 pt-5 text-xs leading-7 text-[#77746D]">أنت لا تدفع مقابل مكتبة Meta؛ أنت تدفع مقابل سير عمل بحث يجمع لك أكثر من مصدر وأداة.</p>
+                  </div>
+                </Reveal>
+              </div>
+
+              <Reveal delay={180}>
+                <p className="mt-10 text-center text-sm font-bold leading-8 text-[#FBB430]" dir="rtl">
+                  Meta Ad Library تساعدك على رؤية إعلانات . AdScope يساعدك على توسيع بحثك وتنظيم استكشاف المنافسين عبر Meta وTikTok.
+                </p>
+              </Reveal>
             </div>
           </section>
 
@@ -672,16 +748,16 @@ export default function Landing() {
                 <Reveal>
                   <SectionIntro
                     eyebrow="WHY IT MATTERS / 03"
-                    title={<>البحث الجيد يوفر عليك <span className="text-[#D99518]">قرارات عشوائية.</span></>}
-                    description="المنصة ليست آلة لتوقع الأرباح. إنها مساحة تجمع لك مؤشرات تساعدك على فهم السوق."
+                    title={<>حوّل نتائج البحث إلى <span className="text-[#D99518]">رؤية أوضح للمنافسة.</span></>}
+                    description="مكتبة Meta المجانية ممتازة للبحث داخل منصات Meta. AdScope يضيف طبقة عمل مختلفة: بحث عبر أكثر من منصة، بحث بمساعدة صورة المنتج، وتجميع النتائج في مساحة واحدة."
                   />
                 </Reveal>
 
                 <div className="space-y-5">
                   {[
-                    ['01', 'افهم المنافسة', 'اكتشف كيف يقدم المنافسون منتجاتهم وما نوع الرسائل الإعلانية التي يستخدمونها.'],
-                    ['02', 'استلهم أفكاراً', 'ابحث عن زوايا تسويقية وأفكار فيديوهات جديدة لمنتجاتك.'],
-                    ['03', 'وفّر وقتك', 'اجمع بيانات البحث من أكثر من منصة في مكان واحد.'],
+                    ['01', 'مصدران بدل مصدر واحد', 'استكشف إعلانات Facebook وInstagram إلى جانب فيديوهات TikTok المرتبطة ببحثك.'],
+                    ['02', 'ابدأ من صورة المنتج', 'ارفع صورة المنتج للحصول على كلمات بحث تساعدك في الوصول إلى نتائج ذات صلة.'],
+                    ['03', 'بحث أكثر تنظيمًا', 'اعرض نتائج البحث في مساحة واحدة لتدرس أساليب المنافسين ورسائلهم دون التنقل المستمر بين المنصات.'],
                   ].map(([n, title, desc], i) => (
                     <Reveal key={n} delay={i * 100}>
                       <div className="flex gap-5 border-b border-[#DCD6CA] pb-5">
@@ -697,6 +773,58 @@ export default function Landing() {
               </div>
             </div>
           </section>
+
+          {/* STARTER PLAN */}
+          {/* <section id="pricing" className="scroll-mt-24 px-5 py-24 sm:px-8">
+            <div className="mx-auto max-w-[1050px]">
+              <Reveal>
+                <div className="mx-auto mb-12 max-w-[650px] text-center" dir="rtl">
+                  <div className="mb-5 text-xs font-black tracking-[1.5px] text-[#A16D12]">SIMPLE START</div>
+                  <h2 className="mb-5 text-3xl font-black leading-[1.6] sm:text-5xl">ابدأ بميزانية واضحة. <span className="text-[#D99518]">وابحث بتركيز.</span></h2>
+                  <p className="text-sm leading-8 text-[#77746D]">رصيد مخصص لاستكشاف إعلانات Meta وفيديوهات TikTok، دون الحاجة إلى اشتراكين منفصلين لأدوات البحث.</p>
+                </div>
+              </Reveal>
+              <Reveal delay={100}>
+                <div className="mx-auto max-w-[620px] rounded-[24px] border-2 border-[#20221F] bg-white p-7 shadow-[8px_8px_0_#20221F] sm:p-10" dir="rtl">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <span className="inline-block rounded-md bg-[#FBB430] px-3 py-1 text-xs font-black">STARTER</span>
+                      <h3 className="mt-4 text-2xl font-black">كل ما تحتاجه للانطلاق في بحث المنافسين</h3>
+                    </div>
+                    <div className="text-left">
+                      <div className="text-4xl font-black" dir="ltr">$8</div>
+                      <div className="mt-1 text-xs text-[#88847B]">شهريًا</div>
+                    </div>
+                  </div>
+                  <div className="my-8 grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-xl bg-[#FFF4D8] p-5">
+                      <div className="text-3xl font-black">3,000</div>
+                      <div className="mt-1 text-sm font-black">إعلان Meta</div>
+                      <div className="mt-1 text-xs text-[#77746D]">Facebook + Instagram</div>
+                    </div>
+                    <div className="rounded-xl bg-[#E4F3F4] p-5">
+                      <div className="text-3xl font-black">1,000</div>
+                      <div className="mt-1 text-sm font-black">فيديو TikTok</div>
+                      <div className="mt-1 text-xs text-[#77746D]">فيديوهات مرتبطة ببحثك</div>
+                    </div>
+                  </div>
+                  <div className="mb-7 flex items-center justify-between border-y border-black/10 py-4">
+                    <span className="text-sm font-bold">إجمالي النتائج شهريًا</span>
+                    <strong className="text-xl">4,000 نتيجة</strong>
+                  </div>
+                  <ul className="mb-8 space-y-3 text-sm leading-7 text-[#55534D]">
+                    <li>✓ البحث في Meta وTikTok</li>
+                    <li>✓ البحث بالكلمات المفتاحية والصور</li>
+                    <li>✓ استكشاف إعلانات المنافسين وأفكار الفيديو</li>
+                  </ul>
+                  <Link to="/register" className={goButton + ' flex w-full items-center justify-center gap-2 py-4 text-sm font-black no-underline'}>
+                    أنشئ حسابك وابدأ <span>↗</span>
+                  </Link>
+                  <p className="mt-4 text-center text-[11px] leading-6 text-[#89857C]">الرصيد مخصص لـ 3,000 إعلان Meta و1,000 فيديو TikTok شهريًا. لا يعني عدد النتائج مبيعات أو أرباحًا مضمونة.</p>
+                </div>
+              </Reveal>
+            </div>
+          </section> */}
 
           {/* AUDIENCE */}
           <section className="bg-[#20221F] px-5 py-24 text-[#F5F1E8] sm:px-8">
@@ -784,11 +912,11 @@ export default function Landing() {
                   </div>
 
                   <h2 className="mx-auto mb-5 max-w-[720px] text-3xl font-black leading-[1.6] sm:text-5xl">
-                    جاهز تشوف السوق بعين مختلفة؟
+                    قبل ما تطلق حملتك القادمة، هل درست المنافسة؟
                   </h2>
 
                   <p className="mx-auto mb-9 max-w-[550px] text-sm leading-8 text-[#5D471D]">
-                    ابدأ تجربتك المجانية واكتشف ما يمكن أن تجده في عالم إعلانات المنتجات.
+                    ابدأ ببحث مجاني، واستكشف إعلانات Meta وفيديوهات TikTok المرتبطة بمنتجك. لا نعدك بمنتج رابح؛ نساعدك على البحث بصورة أذكى قبل اتخاذ القرار.
                   </p>
 
                   <a
@@ -815,6 +943,8 @@ export default function Landing() {
 
               <div className="flex flex-wrap justify-center gap-5 text-xs font-bold text-[#77746D]">
                 <a href="#features">المميزات</a>
+                <a href="#difference">لماذا AdScope؟</a>
+                <a href="#pricing">الاشتراك</a>
                 <a href="#how">كيف تعمل؟</a>
                 <a href="#faq">الأسئلة الشائعة</a>
                 <Link to="/login">تسجيل الدخول</Link>
@@ -825,14 +955,13 @@ export default function Landing() {
             <div className="mx-auto mt-8 max-w-[1200px] border-t border-[#20221F]/15 pt-6 text-center text-[11px] leading-7 text-[#89857C]">
               © {new Date().getFullYear()} AdScope. جميع الحقوق محفوظة.
               <br />
-              وجود إعلان نشط أو استمراره لفترة طويلة لا يعني بالضرورة أن المنتج مربح أو أن الإعلان يحقق مبيعات.
-              المنصة تساعدك على اكتشاف الفرص وجمع المؤشرات.
+              AdScope أداة بحث واستكشاف وليست أداة لضمان المبيعات أو الأرباح. ظهور إعلان أو استمراره لا يثبت أن المنتج مربح.
             </div>
           </footer>
         </>
       )}
 
-      {search && !dockHidden && (
+      {search && !dockHidden && busy && (
         <ProgressDock
           search={search}
           startedAt={startedAt}
