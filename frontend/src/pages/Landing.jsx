@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { http } from '../api/client';
@@ -63,7 +62,23 @@ const STEPS = [
   },
 ];
 
+// true / false = ✓ / ✗ ؛ أي نص آخر يُعرض كما هو
+const COMPARE = [
+  ['الكلمات واللغات', 'كلمة أو عبارة في كل بحث، وتعيد البحث لكل صيغة (عربي، فرنسي، دارجة)', 'عدة كلمات بلغات مختلفة في بحث واحد'],
+  ['البحث بصورة المنتج', false, true],
+  ['إعلانات Facebook وInstagram', true, true],
+  ['فيديوهات TikTok', false, true],
+  ['تجميع النتائج', 'تتصفحها وتدوّن ملاحظاتك بنفسك في كل مرة', 'نتائج مجمّعة في صفحة واحدة'],
+  ['السعر', 'مجانية', 'مجانية في فترة الإطلاق'],
+];
+
 const FAQS = [
+  ['مكتبة إعلانات Meta مجانية، فلماذا أستخدم AdScope؟',
+    'مكتبة Meta أداة مجانية ومفيدة، وAdScope لا يدّعي امتلاك بيانات حصرية منها. الفرق في طريقة العمل: المكتبة تبحث بكلمة أو عبارة في كل مرة، ولا تشمل TikTok، ولا تبحث بصورة المنتج. AdScope يجمع لك عدة كلمات بلغات مختلفة وإعلانات Meta وفيديوهات TikTok في بحث واحد، لتقضي وقتًا أقل في التنقل وإعادة البحث ووقتًا أكثر في دراسة المنافسين. إن كنت تفحص منتجًا واحدًا بين الحين والآخر، فالمكتبة تكفيك؛ وإن كنت تختبر منتجات كثيرة فالوقت هو ما توفّره.'],
+  ['هل AdScope مجانية؟',
+    'نعم، مجانية خلال فترة الإطلاق التجريبي لأول 100 مستخدم، وسنخبرك مسبقًا قبل أي تغيير.'],
+  ['هل يظهر بحثي لمستخدمين آخرين؟',
+    'لا. نتائج بحثك تظهر لك فقط ولا تُعرض لأي مستخدم آخر.'],
   ['ما هي AdScope؟',
     'AdScope مساحة بحث للمسوقين وأصحاب المتاجر تساعدهم على استكشاف إعلانات Facebook وInstagram وفيديوهات TikTok المرتبطة بالمنتجات، والانتقال من البحث المتفرق إلى دراسة أكثر تنظيمًا للمنافسة.'],
   ['هل يمكن البحث بصورة المنتج؟',
@@ -74,8 +89,6 @@ const FAQS = [
     'لا. نشاط الإعلان أو استمراره لا يثبت وجود مبيعات أو أرباح. استخدم هذه البيانات كمؤشرات بحثية فقط.'],
   ['ما المنصات التي تدعمها الخدمة؟',
     'تتيح AdScope البحث في إعلانات Facebook وInstagram عبر مكتبة إعلانات Meta، إضافة إلى استخراج فيديوهات TikTok المرتبطة ببحثك.'],
-  ['لماذا أدفع مقابل AdScope ومكتبة إعلانات Meta مجانية؟',
-    'مكتبة إعلانات Meta أداة مجانية ومفيدة للاطلاع على إعلانات Meta. AdScope لا يبيع لك الوصول إلى المكتبة ولا يدّعي امتلاك بيانات حصرية منها؛ بل يجمع لك البحث عن إعلانات Meta وفيديوهات TikTok في مساحة واحدة، ويدعم البحث بصورة المنتج، لتقضي وقتًا أقل في التنقل بين المصادر ووقتًا أكثر في دراسة المنافسين.'],
   ['هل AdScope يضمن أن المنتج رابح؟',
     'لا. AdScope أداة بحث ومراقبة للمؤشرات، وليس أداة للتنبؤ بالمبيعات أو ضمان الأرباح. القرار النهائي يحتاج إلى اختبار المنتج ودراسة تكاليفه وسوقه.'],
 ];
@@ -132,10 +145,27 @@ function SectionIntro({ eyebrow, title, description }) {
   );
 }
 
+function CompareCell({ value, strong = false }) {
+  if (value === true) {
+    return <span className="text-xl font-black text-[#287D5B]">✓</span>;
+  }
+  if (value === false) {
+    return <span className="text-xl font-black text-[#B8433B]">✗</span>;
+  }
+  return (
+    <span className={`text-xs leading-6 sm:text-sm sm:leading-7 ${strong ? 'font-black text-[#20221F]' : 'text-[#6F6D66]'}`}>
+      {value}
+    </span>
+  );
+}
+
 export default function Landing() {
   const { user, loading } = useAuth();
   const cfg = useConfig();
   const lim = cfg.limits.trial;
+
+  // اختياري: أضف launch.spots_left في إعدادات الخادم ليظهر عدّاد الأماكن المتبقية
+  const spotsLeft = cfg.launch?.spots_left;
 
   const session = useSearchSession('trial');
 
@@ -323,6 +353,14 @@ export default function Landing() {
 
       <TopLine search={search} />
 
+      {/* LAUNCH BAR */}
+      <div className="bg-[#20221F] px-4 py-2 text-center text-[11px] font-black text-[#FBB430] sm:text-xs">
+        🎁 إطلاق تجريبي: مجانية بالكامل لأول 100 مستخدم
+        {spotsLeft != null && (
+          <span className="text-white"> · باقي {spotsLeft} مكانًا</span>
+        )}
+      </div>
+
       {/* NAVIGATION */}
       <header className="sticky top-0 z-50 border-b border-[#20221F]/10 bg-[#F5F1E8]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[76px] max-w-[1250px] items-center gap-5 px-5 sm:px-8">
@@ -346,7 +384,7 @@ export default function Landing() {
               className={goButton + ' inline-flex items-center no-underline text-xs sm:text-sm'}
               to="/register"
             >
-              إنشاء حساب <span className="mr-1">↗</span>
+              ابدأ مجانًا <span className="mr-1">↗</span>
             </Link>
           </div>
         </div>
@@ -367,7 +405,7 @@ export default function Landing() {
             </div>
 
             <h1 className="mb-7 text-[38px] font-black leading-[1.65] tracking-[-1.5px] sm:text-5xl lg:text-[61px] lg:leading-[1.55]">
-اكتشف كيف يسوّق
+اكتشف كيف يسوّق{" "}
               <span className="relative inline-block -rotate-[1.5deg] rounded-xl bg-[#FBB430] px-3 pb-1 text-[#14161C] shadow-[0_6px_0_rgba(0,0,0,0.25)]">
                    المنافسون
               </span>{" "}
@@ -396,7 +434,9 @@ export default function Landing() {
             </div>
 
             <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold text-[#77746D]">
+              <span>✓ مجانية في فترة الإطلاق</span>
               <span>✓ بدون بطاقة بنكية</span>
+              <span>✓ Meta وTikTok في بحث واحد</span>
               <span>✓ بحث بالعربية والفرنسية</span>
               <span>✓ بحث بالصورة</span>
             </div>
@@ -526,7 +566,7 @@ export default function Landing() {
 
               <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-black/10 pt-4 text-xs text-[#858078]">
                 {locked ? (
-                  <span>التجربة المجانية مستهلكة. سجّل للمتابعة.</span>
+                  <span>التجربة المجانية مستهلكة. سجّل للمتابعة، فالمنصة مجانية في فترة الإطلاق.</span>
                 ) : (
                   <>
                     <span>حتى {lim.max_keywords} كلمات</span>
@@ -556,22 +596,14 @@ export default function Landing() {
           {locked && search && ['completed', 'failed', 'cancelled'].includes(search.status) && (
             <SignupBanner />
           )}
-          {locked ? (
-            <div className="mb-6 rounded-xl border-2 border-[#20221F] bg-[#F5F1E8] px-4 py-3 text-sm font-bold text-[#20221F]">
-              <span className="text-[#D18A0B]">🔒</span>{" "}
-              لقد استهلكت تجربة البحث المجانية. سجّل للمتابعة
-            </div>
-          ) : (
-            <Results
-              ads={ads}
-              videos={videos}
-              search={search}
-              busy={busy}
-              trial
-              canExport={false}
-            />
-          )}
-          
+          <Results
+            ads={ads}
+            videos={videos}
+            search={search}
+            busy={busy}
+            trial
+            canExport={false}
+          />
         </main>
       )}
 
@@ -681,9 +713,47 @@ export default function Landing() {
                 </Reveal>
               </div>
 
+              <Reveal delay={150}>
+                <div className="mt-10" dir="rtl">
+                  <p className="mb-5 text-sm leading-8 text-white/65 sm:text-base">
+                    <strong className="text-[#FBB430]">مثال:</strong>{" "}
+                    تريد فحص منتج باسمه العربي واسمه الفرنسي. في المكتبة تُجري بحثين منفصلين، ثم تنتقل إلى TikTok لتكرر العمل من جديد. في AdScope تُدخل الكلمتين في بحث واحد وتحصل على نتائج Meta وTikTok معًا.
+                  </p>
+
+                  <div className="overflow-hidden rounded-2xl border-2 border-[#FBB430] bg-[#F5F1E8] text-[#20221F] shadow-[7px_7px_0_#FBB430]">
+                    <div className="grid grid-cols-[1fr_1.1fr_1.1fr] border-b-2 border-[#20221F] bg-[#EAE5D9] text-center text-xs font-black sm:grid-cols-[1.1fr_1fr_1fr] sm:text-sm">
+                      <div className="px-3 py-4" />
+                      <div className="border-r border-[#20221F]/15 px-3 py-4 text-[#77746D]">
+                        مكتبة إعلانات Meta
+                      </div>
+                      <div className="border-r border-[#20221F]/15 bg-[#FBB430] px-3 py-4">
+                        AdScope ✦
+                      </div>
+                    </div>
+
+                    {COMPARE.map(([label, meta, us], i) => (
+                      <div
+                        key={label}
+                        className={`grid grid-cols-[1fr_1.1fr_1.1fr] items-center text-center sm:grid-cols-[1.1fr_1fr_1fr] ${i !== COMPARE.length - 1 ? 'border-b border-[#20221F]/10' : ''}`}
+                      >
+                        <div className="px-3 py-4 text-right text-xs font-black sm:px-5 sm:text-sm">
+                          {label}
+                        </div>
+                        <div className="border-r border-[#20221F]/10 px-3 py-4">
+                          <CompareCell value={meta} />
+                        </div>
+                        <div className="border-r border-[#20221F]/10 bg-[#FFF6DE] px-3 py-4">
+                          <CompareCell value={us} strong />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+
               <Reveal delay={180}>
                 <p className="mt-10 text-center text-sm font-bold leading-8 text-[#FBB430]" dir="rtl">
-                  Meta Ad Library تساعدك على رؤية إعلانات . AdScope يساعدك على توسيع بحثك وتنظيم استكشاف المنافسين عبر Meta وTikTok.
+                  مكتبة Meta تساعدك على رؤية إعلانات Meta. AdScope يساعدك على توسيع بحثك وتنظيم استكشاف المنافسين عبر Meta وTikTok.
                 </p>
               </Reveal>
             </div>
@@ -730,7 +800,7 @@ export default function Landing() {
 
                   <div className="mb-10 text-xs font-black tracking-widest">A BETTER WAY TO RESEARCH</div>
                   <h3 className="mb-6 text-4xl font-black leading-[1.6] sm:text-5xl">
-                    ميش كل منتج عليه إعلان يستاهل دراهمك.
+                    ماشي كل منتج عليه إعلان يستاهل دراهمك.
                   </h3>
                   <p className="max-w-[420px] text-sm font-medium leading-8 text-[#28434A]">
                     اجمع المؤشرات، افهم طريقة المنافسين في التسويق،
@@ -859,6 +929,31 @@ export default function Landing() {
             </div>
           </section>
 
+          {/* WHO'S BEHIND — عدّل النص بما يناسبك قبل النشر */}
+          <section className="px-5 pt-20 sm:px-8">
+            <Reveal>
+              <div
+                className="mx-auto max-w-[900px] rounded-[20px] border-2 border-[#20221F] bg-white p-7 shadow-[6px_6px_0_#20221F] sm:p-10"
+                dir="rtl"
+              >
+                <div className="mb-4 text-xs font-black tracking-widest text-[#A16D12]">WHO'S BEHIND IT</div>
+                <h3 className="mb-4 text-2xl font-black leading-[1.7]">
+                  بُنيت من تاجر جزائري، لتجّار جزائريين
+                </h3>
+                <p className="mb-5 text-sm leading-8 text-[#6F6D66]">
+                  بنيت AdScope لأني أعمل في التجارة الإلكترونية في الجزائر بنظام الدفع عند الاستلام،
+                  وأعرف كم يكلّف اختبار منتج دون معرفة حجم المنافسة. الأداة بسيطة عمدًا:
+                  تبحث، تقرأ المؤشرات، وتقرّر.
+                </p>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-bold text-[#55534D]">
+                  <span>🔒 بحثك يبقى خاصًا بك ولا يظهر لأي مستخدم آخر</span>
+                  <span>✓ بدون بطاقة بنكية</span>
+                  <span>✓ مجانية في فترة الإطلاق</span>
+                </div>
+              </div>
+            </Reveal>
+          </section>
+
           {/* FAQ */}
           <section id="faq" className="scroll-mt-24 px-5 py-24 sm:px-8">
             <div className="mx-auto grid max-w-[1150px] gap-12 lg:grid-cols-[.8fr_1.2fr]">
@@ -882,7 +977,7 @@ export default function Landing() {
               <div className="space-y-3">
                 {FAQS.map(([q, a], i) => (
                   <Reveal key={q} delay={i * 70}>
-                    <details className="faq-item group border-b border-[#DCD6CA] py-5">
+                    <details className="faq-item group border-b border-[#DCD6CA] py-5" open={i === 0}>
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-right text-sm font-black leading-7 marker:hidden">
                         {q}
                         <span className="faq-plus flex h-9 w-9 flex-none items-center justify-center rounded-full border border-[#20221F] text-lg transition">
@@ -944,7 +1039,6 @@ export default function Landing() {
               <div className="flex flex-wrap justify-center gap-5 text-xs font-bold text-[#77746D]">
                 <a href="#features">المميزات</a>
                 <a href="#difference">لماذا AdScope؟</a>
-                <a href="#pricing">الاشتراك</a>
                 <a href="#how">كيف تعمل؟</a>
                 <a href="#faq">الأسئلة الشائعة</a>
                 <Link to="/login">تسجيل الدخول</Link>
